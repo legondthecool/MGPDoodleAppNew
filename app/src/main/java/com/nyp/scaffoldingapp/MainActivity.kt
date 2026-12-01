@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.BorderColor
@@ -16,6 +17,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -50,18 +54,22 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppScaffold() {
     // rememberSaveable, not remember: the selected tab must survive a rotation.
+    val BRS_Font = FontFamily(
+        Font(R.font.brs)
+    )
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
     val drawerState = rememberDrawerState(
         initialValue = DrawerValue.Closed
     )
-
+    var isLoggedIn by remember {
+        mutableStateOf(false)
+    }
     val scope = rememberCoroutineScope()
-
     ModalNavigationDrawer(
         drawerState = drawerState,
 
         drawerContent = {
-            ModalDrawerSheet {
+            ModalDrawerSheet(drawerContainerColor = Color.Black.copy(alpha = 0.7f)) {
 
                 Text(
                     "Menu",
@@ -71,7 +79,7 @@ fun AppScaffold() {
                 )
 
                 NavigationDrawerItem(
-                    label = { Text("Home") },
+                    label = { Text("Home", fontFamily = BRS_Font) },
                     selected = true,
                     onClick = {
                         selectedTab = Tab.PAGE1
@@ -89,7 +97,7 @@ fun AppScaffold() {
                 )
                 //settings
                 NavigationDrawerItem(
-                    label = { Text("Settings") },
+                    label = { Text("Settings", fontFamily = BRS_Font) },
                     selected = false,
                     onClick = {
                         selectedTab = Tab.PAGE2
@@ -107,7 +115,7 @@ fun AppScaffold() {
                 )
 
                 NavigationDrawerItem(
-                    label = { Text("Sketch")},
+                    label = { Text("Sketch", fontFamily = BRS_Font)},
                     selected = false,
                     onClick = {
                         selectedTab = Tab.PAGE3
@@ -126,7 +134,7 @@ fun AppScaffold() {
                 )
 
                 NavigationDrawerItem(
-                    label = { Text("Log in")},
+                    label = { Text("Log in", fontFamily = BRS_Font)},
                     selected = false,
                     onClick = {
                         selectedTab = Tab.PAGE4
@@ -150,8 +158,13 @@ fun AppScaffold() {
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("doodle") },
-
+                    title = { Text("Doodle application",
+                        fontWeight = FontWeight.ExtraBold,
+                        fontFamily = BRS_Font,
+                        color = Color.White)},
+                        colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Black
+                    ),
                     navigationIcon = {
                         IconButton(
                             onClick = {
@@ -177,19 +190,21 @@ fun AppScaffold() {
             ) {
                 // Text("Test")
             }
-        }
-        when (selectedTab) {
-            Tab.PAGE1 -> Page1()
-            Tab.PAGE2 -> Page2()
-            Tab.PAGE3 -> Page3()
-            Tab.PAGE4 -> Page4(
-                navigateHome = {
-                    selectedTab = Tab.PAGE1
-                }
-            )
 
+            when (selectedTab) {
+                Tab.PAGE1 -> Page1()
+                Tab.PAGE2 -> Page2()
+                Tab.PAGE3 -> Page3()
+                Tab.PAGE4 -> Page4(
+                    navigateHome = {
+                        selectedTab = Tab.PAGE1
+                    }
+                )
+
+            }
         }
     }
+
 }
 
 

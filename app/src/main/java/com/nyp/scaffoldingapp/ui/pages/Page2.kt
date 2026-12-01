@@ -1,6 +1,7 @@
 package com.nyp.scaffoldingapp.ui.pages
 
 import android.app.Activity
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material3.MaterialTheme
@@ -12,7 +13,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.*
 import androidx.compose.material3.*
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import com.nyp.scaffoldingapp.R
 
 /**
  * Pages 1 to 3 are placeholders. They exist so the navigation bar has
@@ -28,12 +34,17 @@ fun Page2(modifier: Modifier = Modifier) = Settings(modifier)
 
 @Composable
 private fun Settings(modifier: Modifier = Modifier) {
+    val BRS_Font = FontFamily(
+        Font(R.font.brs)
+    )
     Column(
-        modifier.fillMaxSize().padding(40.dp),
-        verticalArrangement = Arrangement.Top,
+        modifier.fillMaxSize().background(Brush.verticalGradient(
+            colors = listOf(Color.Green, Color.Blue)
+        )),
+        verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Settings",style = MaterialTheme.typography.headlineMedium)
+        Text("Settings",fontFamily = BRS_Font,style = MaterialTheme.typography.headlineMedium)
 //        Text(
 //            "",
 //            style = MaterialTheme.typography.bodyLarge,

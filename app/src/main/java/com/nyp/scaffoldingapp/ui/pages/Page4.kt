@@ -1,5 +1,6 @@
 package com.nyp.scaffoldingapp.ui.pages
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
@@ -13,8 +14,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nyp.scaffoldingapp.R
 import com.nyp.scaffoldingapp.ui.user.UiState
 import com.nyp.scaffoldingapp.ui.user.UserViewModel
 
@@ -40,6 +45,7 @@ fun Page4(
     onLoginSuccess: () -> Unit = {},
     navigateHome: () -> Unit
 ) {
+    val BRS_Font = FontFamily(Font(R.font.brs))
     var selectedPage by remember { mutableStateOf(0) }
     var email by remember { mutableStateOf("") }
     val state by userViewModel.state.collectAsState()
@@ -50,7 +56,7 @@ fun Page4(
         }
     }
     Column(
-        modifier.fillMaxSize().padding(24.dp),
+        modifier.fillMaxSize().background(Color.LightGray),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -63,8 +69,8 @@ fun Page4(
         Text(
             "Log in to your account",
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontFamily = BRS_Font
         )
 
         Spacer(Modifier.height(32.dp))
@@ -73,9 +79,9 @@ fun Page4(
             onClick = {
                 userViewModel.load()
             },
-            modifier = Modifier.fillMaxWidth().height(56.dp)
+            modifier = Modifier.width(120.dp).height(56.dp)
         ) {
-            Text("Log in")
+            Text("Log in", fontFamily = BRS_Font)
         }
 
         Spacer(Modifier.height(16.dp))
@@ -83,24 +89,28 @@ fun Page4(
         Text(
             "Guest account.",
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontFamily = BRS_Font
         )
         Spacer(Modifier.height(2.dp))
         when (state) {
             is UiState.Loading -> Text(
                 "Loading",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontFamily = BRS_Font
             )
             is UiState.Ready -> Text(
                 "Done",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontFamily = BRS_Font
             )
             is UiState.Failed -> Text(
                 "Unable to load",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontFamily = BRS_Font
             )
         }
 
