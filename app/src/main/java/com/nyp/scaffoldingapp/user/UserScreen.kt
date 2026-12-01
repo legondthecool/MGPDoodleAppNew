@@ -93,10 +93,7 @@ private fun UserContent(user: User) {
     }
 }
 @Composable
-private fun ErrorMessage(
-    message: String,
-    onRetry: () -> Unit
-) {
+private fun ErrorMessage(message: String, onRetry: () -> Unit) {
     Column(
         modifier = Modifier.padding(16.dp)
     ) {

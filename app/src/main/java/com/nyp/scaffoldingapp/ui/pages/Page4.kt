@@ -1,24 +1,22 @@
 package com.nyp.scaffoldingapp.ui.pages
 
-import android.util.Log
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.*
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.nyp.scaffoldingapp.data.User
+import com.nyp.scaffoldingapp.ui.user.UiState
 import com.nyp.scaffoldingapp.ui.user.UserViewModel
-import kotlinx.coroutines.Dispatchers
-import java.net.*
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import kotlin.time.Duration.Companion.parse
 
 /**
  * Page 4 — the game launcher.
@@ -32,8 +30,25 @@ import kotlin.time.Duration.Companion.parse
  *
  * See the Week 9 slides. Do not guess at it from here.
  */
+
+
+
 @Composable
-fun Page4(modifier: Modifier = Modifier,  userViewModel: UserViewModel = viewModel()) {
+fun Page4(
+    modifier: Modifier = Modifier,
+    userViewModel: UserViewModel = viewModel(),
+    onLoginSuccess: () -> Unit = {},
+    navigateHome: () -> Unit
+) {
+    var selectedPage by remember { mutableStateOf(0) }
+    var email by remember { mutableStateOf("") }
+    val state by userViewModel.state.collectAsState()
+
+    LaunchedEffect(state) {
+        if (state is UiState.Ready) {
+            navigateHome()
+        }
+    }
     Column(
         modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.Center,
@@ -49,13 +64,13 @@ fun Page4(modifier: Modifier = Modifier,  userViewModel: UserViewModel = viewMod
             "Log in to your account",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
+
         )
 
         Spacer(Modifier.height(32.dp))
 
         Button(
             onClick = {
-                Log.d("DEBUG", "BUTTON CLICKED")
                 userViewModel.load()
             },
             modifier = Modifier.fillMaxWidth().height(56.dp)
@@ -70,6 +85,25 @@ fun Page4(modifier: Modifier = Modifier,  userViewModel: UserViewModel = viewMod
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        Spacer(Modifier.height(2.dp))
+        when (state) {
+            is UiState.Loading -> Text(
+                "Loading",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            is UiState.Ready -> Text(
+                "Done",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            is UiState.Failed -> Text(
+                "Unable to load",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
     }
 }
 

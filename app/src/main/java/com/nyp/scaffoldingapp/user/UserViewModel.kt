@@ -15,7 +15,7 @@ class UserViewModel : ViewModel() {
     private val _state = MutableStateFlow<UiState>(UiState.Loading)
     val state: StateFlow<UiState> = _state
     init {
-        load()
+
     }
 
     fun load() {
