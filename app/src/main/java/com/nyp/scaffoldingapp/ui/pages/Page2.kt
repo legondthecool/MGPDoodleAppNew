@@ -11,11 +11,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.*
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -44,7 +41,9 @@ fun Page2(
         darkMode = darkMode,
         onDarkModeChange = onDarkModeChange,
         brightness = brightness,
-        onBrightnessChange = onBrightnessChange
+        onBrightnessChange = {
+            brightness
+        }
     )
 }
 
@@ -55,7 +54,7 @@ fun Settings(
     darkMode: Boolean,
     onDarkModeChange: (Boolean) -> Unit,
     brightness: Float,
-    onBrightnessChange: (Float) -> Unit
+    onBrightnessChange: (Float) -> Unit,
 ) {
 
     val BRS_Font = FontFamily(

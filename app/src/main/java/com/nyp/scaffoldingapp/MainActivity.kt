@@ -45,8 +45,19 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            ScaffoldingTheme {
-                AppScaffold()
+            var darkMode by rememberSaveable {
+                mutableStateOf(false)
+            }
+
+            ScaffoldingTheme(
+                darkTheme = darkMode
+            ) {
+                AppScaffold(
+                    darkMode = darkMode,
+                    onDarkModeChange = {
+                        darkMode = it
+                    }
+                )
             }
         }
     }
@@ -54,16 +65,16 @@ class MainActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppScaffold() {
+fun AppScaffold(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
     // rememberSaveable, not remember: the selected tab must survive a rotation.
     val BRS_Font = FontFamily(
         Font(R.font.brs)
     )
     val userViewModel: UserViewModel = viewModel()
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
-    var darkMode by rememberSaveable {
-        mutableStateOf(false)
-    }
+//    var darkMode by rememberSaveable {
+//        mutableStateOf(false)
+//    }
 
     var brightness by rememberSaveable {
         mutableFloatStateOf(0.5f)
@@ -76,16 +87,6 @@ fun AppScaffold() {
     var login by remember{mutableStateOf(false)}
     val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
-    Settings(
-        darkMode = darkMode,
-        onDarkModeChange = {
-            darkMode = it
-        },
-        brightness = brightness,
-        onBrightnessChange = {
-            brightness = it
-        }
-    )
     ModalNavigationDrawer(
         drawerState = drawerState,
 
@@ -237,7 +238,7 @@ fun AppScaffold() {
                 Tab.PAGE1 -> Page1()
                 Tab.PAGE2 -> Page2(
                     darkMode = darkMode,
-                    onDarkModeChange = { darkMode = it },
+                    onDarkModeChange = onDarkModeChange,
                     brightness = brightness,
                     onBrightnessChange = { brightness = it }
                 )
