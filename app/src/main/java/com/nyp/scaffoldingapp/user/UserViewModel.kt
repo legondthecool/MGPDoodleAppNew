@@ -8,14 +8,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class UserViewModel(load: Nothing?.() -> Unit) : ViewModel() {
+class UserViewModel() : ViewModel() {
 
     // Private and mutable inside; public and read-only outside.
     private val _state = MutableStateFlow<UiState>(UiState.Loading)
     val state: StateFlow<UiState> = _state
     init {
-        val userScreen = null
-        userScreen.load()
+
     }
 
     fun load() {
