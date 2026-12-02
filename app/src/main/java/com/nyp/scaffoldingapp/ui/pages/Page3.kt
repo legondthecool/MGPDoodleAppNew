@@ -29,15 +29,13 @@ import androidx.compose.ui.text.font.FontFamily
 import com.nyp.scaffoldingapp.R
 
 @Composable
-fun Page3(modifier: Modifier = Modifier) = Placeholder2("Canvas selector", modifier)
-
 fun CanvaFunction(ID : Int, onClick: () -> Unit) {
 
 }
 
 @Composable
 
-private fun Placeholder2(label: String, modifier: Modifier = Modifier) {
+fun Page3() {
     val BRS_Font = FontFamily(Font(R.font.brs))
     var canvasCount by remember { mutableStateOf(0) }
     val scrollState = rememberScrollState()

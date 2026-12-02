@@ -23,8 +23,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
+import com.nyp.scaffoldingapp.ui.user.UserViewModel
 import kotlinx.coroutines.launch
 
 /**
@@ -57,6 +59,7 @@ fun AppScaffold() {
     val BRS_Font = FontFamily(
         Font(R.font.brs)
     )
+    val userViewModel: UserViewModel = viewModel()
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
     var darkMode by rememberSaveable {
         mutableStateOf(false)
@@ -164,8 +167,9 @@ fun AppScaffold() {
                         label = { Text("Log out", fontFamily = BRS_Font) },
                         selected = false,
                         onClick = {
-                            selectedTab = Tab.PAGE4
+                            selectedTab = Tab.PAGE1
                             login = false
+                            userViewModel.logout()
                             scope.launch {
                                 drawerState.close()
                             }

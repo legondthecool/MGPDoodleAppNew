@@ -16,7 +16,9 @@ class UserViewModel() : ViewModel() {
     init {
 
     }
-
+    fun logout() {
+        _state.value = UiState.Loading
+    }
     fun load() {
         viewModelScope.launch {
             _state.value = UiState.Loading
