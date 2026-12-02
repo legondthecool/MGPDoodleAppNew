@@ -39,6 +39,7 @@ object UserApi {
         return User(
             id = json.getInt("id"),
             name = json.getString("name"),
+            password = json.getString("name"),
             email = json.getString("email"),
             city = json.getJSONObject("address").getString("city")
         )

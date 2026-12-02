@@ -49,12 +49,16 @@ fun Page4(
 ) {
     val BRS_Font = FontFamily(Font(R.font.brs))
     var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
     val state by userViewModel.state.collectAsState()
 
     LaunchedEffect(state) {
         if (state is UiState.Ready) {
-            navigateHome()
-            onLoginChange()
+            val user = (state as UiState.Ready).user
+            if (email == user.email && password == user.password) {
+                onLoginChange()
+                navigateHome()
+            }
         }
     }
     Column(
@@ -76,12 +80,23 @@ fun Page4(
         )
 
         Spacer(Modifier.height(32.dp))
-
+        OutlinedTextField(
+            value = email,
+            onValueChange = { email = it },
+            label = { Text("Email") }
+        )
+        Spacer(Modifier.height(18.dp))
+        OutlinedTextField(
+            value = password,
+            onValueChange = { password = it },
+            label = { Text("Password") }
+        )
+        Spacer(Modifier.height(24.dp))
         Button(
             onClick = {
                 userViewModel.load()
             },
-            modifier = Modifier.width(120.dp).height(56.dp)
+            modifier = Modifier.width(240.dp).height(56.dp)
         ) {
             Text("Log in", fontFamily = BRS_Font)
         }
