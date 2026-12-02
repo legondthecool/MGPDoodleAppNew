@@ -4,18 +4,18 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nyp.scaffoldingapp.data.UserApi
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class UserViewModel : ViewModel() {
+class UserViewModel(load: Nothing?.() -> Unit) : ViewModel() {
 
     // Private and mutable inside; public and read-only outside.
     private val _state = MutableStateFlow<UiState>(UiState.Loading)
     val state: StateFlow<UiState> = _state
     init {
-
+        val userScreen = null
+        userScreen.load()
     }
 
     fun load() {

@@ -3,17 +3,17 @@ package com.nyp.scaffoldingapp
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.*
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.BorderColor
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -48,6 +48,7 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+    var isLoggedIn = false
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -58,12 +59,9 @@ fun AppScaffold() {
         Font(R.font.brs)
     )
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
-    val drawerState = rememberDrawerState(
-        initialValue = DrawerValue.Closed
-    )
-    var isLoggedIn by remember {
-        mutableStateOf(false)
-    }
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    var login by remember{mutableStateOf(false)}
+    val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
     ModalNavigationDrawer(
         drawerState = drawerState,
@@ -133,23 +131,44 @@ fun AppScaffold() {
 
                 )
 
-                NavigationDrawerItem(
-                    label = { Text("Log in", fontFamily = BRS_Font)},
-                    selected = false,
-                    onClick = {
-                        selectedTab = Tab.PAGE4
-                        scope.launch {
-                            drawerState.close()
-                        }
-                    },
-                    icon = {
-                        Icon(
-                            imageVector = Icons.Default.AccountCircle,
-                            contentDescription = " ",
-                            modifier = Modifier.size(16.dp)
-                        )
-                    },
-                )
+                if (login == false) {
+                    NavigationDrawerItem(
+                        label = { Text("Log in", fontFamily = BRS_Font) },
+                        selected = false,
+                        onClick = {
+                            selectedTab = Tab.PAGE4
+                            scope.launch {
+                                drawerState.close()
+                            }
+                        },
+                        icon = {
+                            Icon(
+                                imageVector = Icons.Default.AccountCircle,
+                                contentDescription = " ",
+                                modifier = Modifier.size(16.dp)
+                            )
+                        },
+                    )
+                }
+                else {
+                    NavigationDrawerItem(
+                        label = { Text("Log out", fontFamily = BRS_Font) },
+                        selected = false,
+                        onClick = {
+                            selectedTab = Tab.PAGE4
+                            scope.launch {
+                                drawerState.close()
+                            }
+                        },
+                        icon = {
+                            Icon(
+                                imageVector = Icons.Default.Logout,
+                                contentDescription = " ",
+                                modifier = Modifier.size(16.dp)
+                            )
+                        },
+                    )
+                }
 
             }
         }
@@ -188,17 +207,18 @@ fun AppScaffold() {
                     .padding(padding)
                     .fillMaxSize()
             ) {
-                // Text("Test")
             }
-
             when (selectedTab) {
                 Tab.PAGE1 -> Page1()
                 Tab.PAGE2 -> Page2()
                 Tab.PAGE3 -> Page3()
                 Tab.PAGE4 -> Page4(
-                    navigateHome = {
-                        selectedTab = Tab.PAGE1
+                    navigateHome = { selectedTab = Tab.PAGE1 },
+                    login = login,
+                    onLoginChange = {
+                        login = true
                     }
+
                 )
 
             }

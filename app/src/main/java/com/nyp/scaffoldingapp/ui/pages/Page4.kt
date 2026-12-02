@@ -43,16 +43,18 @@ fun Page4(
     modifier: Modifier = Modifier,
     userViewModel: UserViewModel = viewModel(),
     onLoginSuccess: () -> Unit = {},
-    navigateHome: () -> Unit
+    navigateHome: () -> Unit,
+    login: Boolean,
+    onLoginChange: () -> Unit,
 ) {
     val BRS_Font = FontFamily(Font(R.font.brs))
-    var selectedPage by remember { mutableStateOf(0) }
     var email by remember { mutableStateOf("") }
     val state by userViewModel.state.collectAsState()
 
     LaunchedEffect(state) {
         if (state is UiState.Ready) {
             navigateHome()
+            onLoginChange()
         }
     }
     Column(
@@ -94,18 +96,29 @@ fun Page4(
         )
         Spacer(Modifier.height(2.dp))
         when (state) {
-            is UiState.Loading -> Text(
-                "Loading",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontFamily = BRS_Font
-            )
-            is UiState.Ready -> Text(
-                "Done",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontFamily = BRS_Font
-            )
+            is UiState.Loading -> {
+                Text(
+                    "Loading",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontFamily = BRS_Font
+                )
+            }
+            is UiState.Ready -> {
+
+                val user = (state as UiState.Ready).user
+
+                Text("Welcome" + user.name,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontFamily = BRS_Font,
+                    )
+                Spacer(modifier.height(24.dp))
+                Text(user.city,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontFamily = BRS_Font,)
+            }
             is UiState.Failed -> Text(
                 "Unable to load",
                 style = MaterialTheme.typography.bodySmall,

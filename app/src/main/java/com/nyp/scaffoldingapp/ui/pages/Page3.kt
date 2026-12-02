@@ -4,6 +4,8 @@ import android.R.attr.tint
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,22 +38,24 @@ fun CanvaFunction(ID : Int, onClick: () -> Unit) {
 @Composable
 
 private fun Placeholder2(label: String, modifier: Modifier = Modifier) {
-    val BRS_Font = FontFamily(
-        Font(R.font.brs)
-    )
-    var canvasCount by remember {
-        mutableStateOf(0)
-    }
+    val BRS_Font = FontFamily(Font(R.font.brs))
+    var canvasCount by remember { mutableStateOf(0) }
+    val scrollState = rememberScrollState()
     Column (
-        modifier.fillMaxSize().background(Brush.verticalGradient(
-            colors = listOf(Color.Blue, Color.Magenta)
-        )),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(Color.Blue, Color.Magenta)
+                )
+            )
+            .verticalScroll(rememberScrollState())
     ) {
 
-        Spacer(modifier.height(100.dp))
+        Spacer(modifier = Modifier.height(100.dp))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             repeat(canvasCount) {
                 Canvas(

@@ -14,6 +14,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.nyp.scaffoldingapp.R
 
+
 /**
  * Pages 1 to 3 are placeholders. They exist so the navigation bar has
  * somewhere to go.
