@@ -1,7 +1,10 @@
 package com.nyp.scaffoldingapp.ui.pages
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -11,8 +14,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -35,9 +43,13 @@ fun Page1(userViewModel: UserViewModel = viewModel()) {
         Font(R.font.brs)
     )
     Column(
-        modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(
-            colors = listOf(Color.Red, Color.Green)
-            )),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(Color.Red, Color.Green)
+                )
+            ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(Modifier.height(124.dp))
@@ -66,5 +78,46 @@ fun Page1(userViewModel: UserViewModel = viewModel()) {
             }
         }
 
+        HyperlinkText()
     }
+}
+
+@Composable
+fun HyperlinkText() {
+    val BRS_Font = FontFamily(
+        Font(R.font.brs)
+    )
+    val annotatedString = buildAnnotatedString {
+        append(" ")
+
+        // Add hyperlink style and annotation
+        pushStringAnnotation(
+            tag = "URL",
+            annotation = "https://developer.android.com"
+        )
+        withStyle(
+            style = SpanStyle(
+                fontFamily = BRS_Font,
+                color = Color.Blue,
+                fontSize = 18.sp,
+                textDecoration = TextDecoration.Underline
+            )
+        ) {
+            append("Doodle App")
+        }
+        pop()
+    }
+
+    ClickableText(
+        text = annotatedString,
+        onClick = { offset ->
+            // Check if click position matches our annotation
+            annotatedString.getStringAnnotations(tag = "URL", start = offset, end = offset)
+                .firstOrNull()?.let { annotation ->
+                    // Open the link in browser
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(annotation.item))
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+        }
+    )
 }
