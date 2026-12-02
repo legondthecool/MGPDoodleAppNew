@@ -234,25 +234,10 @@ fun AppScaffold() {
                     onLoginChange = {
                         login = true
                     }
-                when (selectedTab) {
-                    Tab.PAGE1 -> Page1()
-                    Tab.PAGE2 -> Page2()
-                    Tab.PAGE3 -> Page3()
-                    Tab.PAGE4 -> Page4(
-                        navigateHome = { selectedTab = Tab.PAGE1 },
-                        login = login,
-                        onLoginChange = {
-                            login = true
-                        }
-
-                    )
-
-                }
+                )
             }
-
         }
     }
-
 }
 
 @Composable
