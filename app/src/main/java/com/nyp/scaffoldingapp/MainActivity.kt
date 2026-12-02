@@ -58,6 +58,16 @@ fun AppScaffold() {
         Font(R.font.brs)
     )
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
+    var darkMode by rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    var brightness by rememberSaveable {
+        mutableFloatStateOf(0.5f)
+    }
+    var isLoggedIn by remember {
+        mutableStateOf(false)
+    }
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     var login by remember{mutableStateOf(false)}
     val scrollState = rememberScrollState()
@@ -207,6 +217,23 @@ fun AppScaffold() {
                     .padding(padding)
                     .fillMaxSize()
             ) {
+            }
+            when (selectedTab) {
+                Tab.PAGE1 -> Page1()
+                Tab.PAGE2 -> Page2(
+                    darkMode = darkMode,
+                    onDarkModeChange = { darkMode = it },
+                    brightness = brightness,
+                    onBrightnessChange = { brightness = it }
+                )
+
+                Tab.PAGE3 -> Page3()
+                Tab.PAGE4 -> Page4(
+                    navigateHome = { selectedTab = Tab.PAGE1 },
+                    login = login,
+                    onLoginChange = {
+                        login = true
+                    }
                 when (selectedTab) {
                     Tab.PAGE1 -> Page1()
                     Tab.PAGE2 -> Page2()
@@ -227,7 +254,6 @@ fun AppScaffold() {
     }
 
 }
-
 
 @Composable
 fun Status(loading: Boolean) {

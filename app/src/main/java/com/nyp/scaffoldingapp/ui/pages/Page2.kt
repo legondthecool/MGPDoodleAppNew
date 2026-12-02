@@ -11,7 +11,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -29,11 +32,32 @@ import com.nyp.scaffoldingapp.R
  */
 
 @Composable
-fun Page2(modifier: Modifier = Modifier) = Settings(modifier)
+fun Page2(
+    modifier: Modifier = Modifier,
+    darkMode: Boolean,
+    onDarkModeChange: (Boolean) -> Unit,
+    brightness: Float,
+    onBrightnessChange: (Float) -> Unit
+) {
+    Settings(
+        modifier = modifier,
+        darkMode = darkMode,
+        onDarkModeChange = onDarkModeChange,
+        brightness = brightness,
+        onBrightnessChange = onBrightnessChange
+    )
+}
 
 
 @Composable
-private fun Settings(modifier: Modifier = Modifier) {
+private fun Settings(
+    modifier: Modifier = Modifier,
+    darkMode: Boolean,
+    onDarkModeChange: (Boolean) -> Unit,
+    brightness: Float,
+    onBrightnessChange: (Float) -> Unit
+) {
+
     val BRS_Font = FontFamily(
         Font(R.font.brs)
     )
@@ -57,26 +81,65 @@ private fun Settings(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.Start
     ){
         Spacer(Modifier.height(100.dp))
-        BrightnessSlider()
+        BrightnessSlider(BRS_Font,brightness,onBrightnessChange)
+        DarkSwitch(BRS_Font,darkMode,onDarkModeChange)
+//        ListItem(
+//            headlineContent = { Text("Dark Mode",fontFamily = BRS_Font,
+//                style = MaterialTheme.typography.headlineMedium) },
+//            supportingContent = {
+//                Text("Enable dark theme")
+//            },
+//            leadingContent = {
+//                Icon(Icons.Default.DarkMode, null)
+//            },
+//            trailingContent = {
+//                Switch(
+//                    checked = darkMode,
+//                    onCheckedChange = {
+//                        darkMode = it
+//                    }
+//                )
+//            }
+//        )
     }
 }
 @Composable
-fun BrightnessSlider() {
+fun BrightnessSlider(
+    font: FontFamily,
+    brightness: Float,
+    onBrightnessChange: (Float) -> Unit) {
     val brightnessActivity = LocalContext.current as? Activity
-    var brightness by remember { mutableFloatStateOf(0.5f) }
+
     Column {
-        Text(text = "Brightness: ${(brightness*100).toInt()}%")
+        Text(
+            text = "Brightness: ${(brightness * 100).toInt()}%",
+            fontFamily = font,
+            style = MaterialTheme.typography.headlineSmall
+        )
+
         Slider(
             value = brightness,
-            onValueChange = { newValue ->
-                brightness = newValue
-                brightnessActivity?.window?.let{
-                    window->
-                    val layoutWindow = window.attributes
+            onValueChange = { newValue -> onBrightnessChange(newValue)
+
+                brightnessActivity?.window?.let { window -> val layoutWindow = window.attributes
                     layoutWindow.screenBrightness = newValue
                     window.attributes = layoutWindow
                 }
             }
         )
     }
+}
+@Composable
+fun DarkSwitch(
+    font: FontFamily,
+    darkMode: Boolean,
+    onDarkModeChange: (Boolean) -> Unit){
+    Text("Dark Mode",fontFamily = font,
+        style = MaterialTheme.typography.headlineSmall)
+    Switch(
+        checked = darkMode,
+        onCheckedChange = {
+            onDarkModeChange
+        }
+    )
 }
