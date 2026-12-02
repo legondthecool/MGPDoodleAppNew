@@ -71,10 +71,21 @@ fun AppScaffold() {
     var isLoggedIn by remember {
         mutableStateOf(false)
     }
+
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     var login by remember{mutableStateOf(false)}
     val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
+    Settings(
+        darkMode = darkMode,
+        onDarkModeChange = {
+            darkMode = it
+        },
+        brightness = brightness,
+        onBrightnessChange = {
+            brightness = it
+        }
+    )
     ModalNavigationDrawer(
         drawerState = drawerState,
 

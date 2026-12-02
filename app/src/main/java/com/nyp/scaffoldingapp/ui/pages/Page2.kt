@@ -50,7 +50,7 @@ fun Page2(
 
 
 @Composable
-private fun Settings(
+fun Settings(
     modifier: Modifier = Modifier,
     darkMode: Boolean,
     onDarkModeChange: (Boolean) -> Unit,
@@ -83,6 +83,7 @@ private fun Settings(
         Spacer(Modifier.height(100.dp))
         BrightnessSlider(BRS_Font,brightness,onBrightnessChange)
         DarkSwitch(BRS_Font,darkMode,onDarkModeChange)
+
 //        ListItem(
 //            headlineContent = { Text("Dark Mode",fontFamily = BRS_Font,
 //                style = MaterialTheme.typography.headlineMedium) },
@@ -139,7 +140,7 @@ fun DarkSwitch(
     Switch(
         checked = darkMode,
         onCheckedChange = {
-            onDarkModeChange
+            onDarkModeChange(it)
         }
     )
 }
