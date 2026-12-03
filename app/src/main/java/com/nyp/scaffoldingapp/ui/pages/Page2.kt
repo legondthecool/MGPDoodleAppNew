@@ -41,9 +41,7 @@ fun Page2(
         darkMode = darkMode,
         onDarkModeChange = onDarkModeChange,
         brightness = brightness,
-        onBrightnessChange = {
-            brightness
-        }
+        onBrightnessChange = onBrightnessChange
     )
 }
 
@@ -64,7 +62,7 @@ fun Settings(
         modifier.fillMaxSize().background(Brush.verticalGradient(
             colors = listOf(Color.Green, Color.Blue)
         )),
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.Bottom,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text("Settings",fontFamily = BRS_Font,style = MaterialTheme.typography.headlineMedium)
@@ -82,7 +80,6 @@ fun Settings(
         Spacer(Modifier.height(100.dp))
         BrightnessSlider(BRS_Font,brightness,onBrightnessChange)
         DarkSwitch(BRS_Font,darkMode,onDarkModeChange)
-
 //        ListItem(
 //            headlineContent = { Text("Dark Mode",fontFamily = BRS_Font,
 //                style = MaterialTheme.typography.headlineMedium) },
@@ -119,10 +116,9 @@ fun BrightnessSlider(
 
         Slider(
             value = brightness,
-            onValueChange = { newValue -> onBrightnessChange(newValue)
-
+            onValueChange = { onBrightnessChange(it)
                 brightnessActivity?.window?.let { window -> val layoutWindow = window.attributes
-                    layoutWindow.screenBrightness = newValue
+                    layoutWindow.screenBrightness = it
                     window.attributes = layoutWindow
                 }
             }
