@@ -1,5 +1,6 @@
 package com.nyp.scaffoldingapp
-
+import android.app.Activity
+import androidx.activity.compose.BackHandler
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -18,6 +19,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -89,6 +91,8 @@ fun AppScaffold(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
     var login by remember{mutableStateOf(false)}
     val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
+    var showExitDialog by remember { mutableStateOf(false) }
+    val activity = LocalContext.current as? Activity
     if (showLogoutDialog) {
         AlertDialog(
             onDismissRequest = {
@@ -123,6 +127,48 @@ fun AppScaffold(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
                     }
                 ) {
                     Text("No")
+                }
+            }
+        )
+    }
+    BackHandler {
+        if (selectedTab == Tab.PAGE1) {
+            showExitDialog = true
+        } else {
+            selectedTab = Tab.PAGE1
+    }}
+    if (showExitDialog) {
+
+        AlertDialog(
+            onDismissRequest = {
+                showExitDialog = false
+            },
+
+            title = {
+                Text("Exit App")
+            },
+
+            text = {
+                Text("Are you sure you want to exit?")
+            },
+
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        activity?.finish()
+                    }
+                ) {
+                    Text("Exit")
+                }
+            },
+
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showExitDialog = false
+                    }
+                ) {
+                    Text("Cancel")
                 }
             }
         )

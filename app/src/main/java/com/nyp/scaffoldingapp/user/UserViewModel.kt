@@ -13,13 +13,13 @@ import java.net.SocketTimeoutException
 class UserViewModel() : ViewModel() {
 
     // Private and mutable inside; public and read-only outside.
-    private val _state = MutableStateFlow<UiState>(UiState.Loading)
+    private val _state = MutableStateFlow<UiState>(    UiState.Idle)
     val state: StateFlow<UiState> = _state
     init {
 
     }
     fun logout() {
-        _state.value = UiState.Loading
+        _state.value = UiState.Idle
     }
     fun load() {
         viewModelScope.launch {

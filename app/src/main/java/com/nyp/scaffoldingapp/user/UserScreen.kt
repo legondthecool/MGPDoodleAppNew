@@ -32,6 +32,7 @@ fun UserScreen(
     Box(modifier.fillMaxSize().padding(24.dp)) {
         // "val current = state" is needed: Kotlin cannot smart-cast a delegated property.
         when (val current = state) {
+            is UiState.Idle -> Skeleton()
             is UiState.Loading -> Skeleton()
             is UiState.Ready -> UserContent(current.user)
             is UiState.Failed -> ErrorMessage(current.message, onRetry = viewModel::load)

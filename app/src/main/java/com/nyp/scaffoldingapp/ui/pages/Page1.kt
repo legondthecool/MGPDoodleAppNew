@@ -55,13 +55,21 @@ fun Page1(userViewModel: UserViewModel = viewModel()) {
     ) {
         Spacer(Modifier.height(124.dp))
         when (state) {
+            is UiState.Idle -> {
+                Text(
+                    "Guest Account",
+                    fontFamily = BRS_Font,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.Black
+                )
+            }
             is UiState.Ready -> {
                 val user = (state as UiState.Ready).user
                 Text("Welcome " + user.name, fontFamily = BRS_Font, style = MaterialTheme.typography.bodyLarge)
             }
             is UiState.Loading -> {
                 Text(
-                    "Guest Account",
+                    "Loading Data",
                     fontFamily = BRS_Font,
                     fontSize = 32.sp,
                     style = MaterialTheme.typography.bodyLarge,
@@ -71,7 +79,7 @@ fun Page1(userViewModel: UserViewModel = viewModel()) {
 
             is UiState.Failed -> {
                 Text(
-                    "Guest Account",
+                    "Guest Account (Cannot reach servers)",
                     fontFamily = BRS_Font,
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.Black

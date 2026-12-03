@@ -56,9 +56,7 @@ fun Page4(
     var password by remember { mutableStateOf("") }
     val state by userViewModel.state.collectAsState()
     var loginError by remember { mutableStateOf(false) }
-    var loginAttempt by remember {
-        mutableStateOf(false)
-    }
+    var loginAttempt by remember { mutableStateOf(false) }
     LaunchedEffect(state, loginAttempt) {
 
         if (
@@ -113,7 +111,8 @@ fun Page4(
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Email") }
+            label = { Text("Email") },
+            singleLine = true
         )
         Spacer(Modifier.height(18.dp))
         OutlinedTextField(
@@ -121,38 +120,62 @@ fun Page4(
             onValueChange = { password = it },
             label = { Text("Password") },
             visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password
-            )
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            singleLine = true
         )
         Spacer(Modifier.height(24.dp))
-        Button(
-            onClick = {
-                loginAttempt = true
-                userViewModel.load()
-            },
-            modifier = Modifier.width(240.dp).height(56.dp)
-        ) {
-            Text("Log in", fontFamily = BRS_Font)
+        if (state == UiState.Idle || state == UiState.Failed("Connection Timed Out")) {
+            Button(
+                onClick = {
+                    loginAttempt = true
+                    userViewModel.load()
+                },
+                modifier = Modifier.width(240.dp).height(56.dp)
+            ) {
+                Text("Log in", fontFamily = BRS_Font)
+            }
+        }
+        else {
+            Button(
+                onClick = {
+                    loginAttempt = true
+                    userViewModel.load()
+                },
+                modifier = Modifier.width(240.dp).height(56.dp)
+            ) {
+                Text("Retry", fontFamily = BRS_Font)
+            }
         }
 
-        Spacer(Modifier.height(16.dp))
-
-        Text(
-            "Guest account.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontFamily = BRS_Font
-        )
-        Spacer(Modifier.height(2.dp))
+        Spacer(Modifier.height(17.dp))
 
         when (state) {
-            is UiState.Loading -> {
+            is UiState.Idle ->{
                 Text(
-                    "Loading",
+                    "Guest account.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontFamily = BRS_Font
                 )
+            }
+            is UiState.Loading -> {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+
+                    CircularProgressIndicator()
+
+                    Spacer(
+                        modifier = Modifier.height(16.dp)
+                    )
+
+                    Text(
+                        "Loading",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = BRS_Font
+                    )
+                }
             }
             is UiState.Ready -> {
 
@@ -181,9 +204,29 @@ fun Page4(
                     )
                 }
             }
-            is UiState.Failed -> Column {
-//                Text(current.message) // inside when (val current = state)
-//                Button(onClick = { viewModel.load() }) { Text("Retry") }
+            is UiState.Failed -> {
+                val error = (state as UiState.Failed).message
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+
+                    Text(
+                        text = error,
+                        color = Color.Red
+                    )
+
+                    Spacer(
+                        modifier = Modifier.height(16.dp)
+                    )
+
+                    Button(
+                        onClick = {
+                            userViewModel.load()
+                        }
+                    ) {
+                        Text("Retry", fontFamily = BRS_Font)
+                    }
+                }
             }
         }
         Spacer(Modifier.height(1.dp))
