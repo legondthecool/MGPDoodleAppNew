@@ -4,6 +4,8 @@ import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,6 +60,7 @@ fun Settings(
     val BRS_Font = FontFamily(
         Font(R.font.brs)
     )
+    Spacer(modifier = Modifier.height(24.dp))
     Column(
         modifier.fillMaxSize().background(Brush.verticalGradient(
             colors = listOf(Color.Green, Color.Blue)
@@ -73,7 +76,7 @@ fun Settings(
 //        )
     }
     Column(
-        modifier.padding(40.dp),
+        modifier.padding(40.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.SpaceEvenly,
         horizontalAlignment = Alignment.Start
     ){

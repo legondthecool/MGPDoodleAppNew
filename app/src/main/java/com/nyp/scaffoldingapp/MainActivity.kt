@@ -47,10 +47,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            var darkMode by rememberSaveable {
-                mutableStateOf(false)
-            }
-
+            var darkMode by rememberSaveable { mutableStateOf(false) }
             ScaffoldingTheme(
                 darkTheme = darkMode
             ) {
@@ -74,24 +71,21 @@ fun AppScaffold(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
     )
     val userViewModel: UserViewModel = viewModel()
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
-//    var darkMode by rememberSaveable {
-//        mutableStateOf(false)
-//    }
 
     var brightness by rememberSaveable {
         mutableFloatStateOf(0.5f)
     }
-    var isLoggedIn by remember {
+    var isLoggedIn by rememberSaveable {
         mutableStateOf(false)
     }
-    var showLogoutDialog by remember {
+    var showLogoutDialog by rememberSaveable {
         mutableStateOf(false)
     }
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-    var login by remember{mutableStateOf(false)}
+    var login by rememberSaveable{mutableStateOf(false)}
     val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
-    var showExitDialog by remember { mutableStateOf(false) }
+    var showExitDialog by rememberSaveable { mutableStateOf(false) }
     val activity = LocalContext.current as? Activity
     if (showLogoutDialog) {
         AlertDialog(

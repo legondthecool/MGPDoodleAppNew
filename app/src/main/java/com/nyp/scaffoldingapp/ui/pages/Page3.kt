@@ -32,6 +32,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.sp
@@ -44,9 +45,8 @@ fun CanvaFunction(ID : Int, onClick: () -> Unit) {
 @Composable
 
 fun Page3() {
-    var canvasCount by remember { mutableStateOf(0) }
-    val scrollState = rememberScrollState()
-    var selectedCanvas by remember { mutableStateOf<Int?>(null) }
+    var canvasCount by rememberSaveable { mutableStateOf(0) }
+    var selectedCanvas by rememberSaveable { mutableStateOf<Int?>(null) }
     Column (
         modifier = Modifier
             .fillMaxSize()
@@ -115,7 +115,7 @@ fun CanvasEditor(
     onBack: () -> Unit
 ) {
     val BRS_Font = FontFamily(Font(R.font.brs))
-    var points by remember {
+    var points by rememberSaveable {
         mutableStateOf(listOf<Offset>())
     }
     Column(
