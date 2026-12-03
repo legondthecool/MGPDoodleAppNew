@@ -82,11 +82,51 @@ fun AppScaffold(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
     var isLoggedIn by remember {
         mutableStateOf(false)
     }
-
+    var showLogoutDialog by remember {
+        mutableStateOf(false)
+    }
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     var login by remember{mutableStateOf(false)}
     val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
+    if (showLogoutDialog) {
+        AlertDialog(
+            onDismissRequest = {
+                showLogoutDialog = false
+            },
+
+            title = {
+                Text("Log Out")
+            },
+
+            text = {
+                Text("Are you sure you want to log out?")
+            },
+
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        login = false
+                        userViewModel.logout()
+                        selectedTab = Tab.PAGE4
+                        showLogoutDialog = false
+                    }
+                ) {
+                    Text("Yes")
+                }
+            },
+
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        showLogoutDialog = false
+                    }
+                ) {
+                    Text("No")
+                }
+            }
+        )
+    }
     ModalNavigationDrawer(
         drawerState = drawerState,
 
@@ -155,7 +195,7 @@ fun AppScaffold(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
 
                 )
 
-                if (login == false) {
+                if (!login) {
                     NavigationDrawerItem(
                         label = { Text("Log in", fontFamily = BRS_Font) },
                         selected = false,
@@ -180,8 +220,7 @@ fun AppScaffold(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
                         selected = false,
                         onClick = {
                             selectedTab = Tab.PAGE1
-                            login = false
-                            userViewModel.logout()
+                            showLogoutDialog = true;
                             scope.launch {
                                 drawerState.close()
                             }

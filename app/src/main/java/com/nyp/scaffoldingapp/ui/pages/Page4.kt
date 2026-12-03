@@ -1,7 +1,9 @@
 package com.nyp.scaffoldingapp.ui.pages
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.*
@@ -17,6 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.R
@@ -51,16 +55,42 @@ fun Page4(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     val state by userViewModel.state.collectAsState()
+    var loginError by remember { mutableStateOf(false) }
+    var loginAttempt by remember {
+        mutableStateOf(false)
+    }
+    LaunchedEffect(state, loginAttempt) {
 
-    LaunchedEffect(state) {
-        if (state is UiState.Ready) {
-            val user = (state as UiState.Ready).user
-            if (email == user.email && password == user.password) {
-                onLoginChange()
-                navigateHome()
+        if (
+            loginAttempt &&
+            state is UiState.Ready
+        ) {
+
+            if (
+                loginAttempt &&
+                state is UiState.Ready
+            ) {
+
+                val user = (state as UiState.Ready).user
+                Log.d("LOGIN", "Entered email = '$email'")
+                Log.d("LOGIN", "Entered password = '$password'")
+                Log.d("LOGIN", "Expected email = '${user.email}'")
+                Log.d("LOGIN", "Expected password = '${user.password}'")
+                if (
+                    email == user.email &&
+                    password == user.password
+                ) {
+                    onLoginChange()
+                    navigateHome()
+                } else {
+                    loginError = true
+                }
+
+                loginAttempt = false
             }
         }
     }
+
     Column(
         modifier.fillMaxSize().background(Color.LightGray),
         verticalArrangement = Arrangement.Center,
@@ -89,11 +119,15 @@ fun Page4(
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password") }
+            label = { Text("Password") },
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password
+            )
         )
         Spacer(Modifier.height(24.dp))
         Button(
             onClick = {
+                loginAttempt = true
                 userViewModel.load()
             },
             modifier = Modifier.width(240.dp).height(56.dp)
@@ -110,6 +144,7 @@ fun Page4(
             fontFamily = BRS_Font
         )
         Spacer(Modifier.height(2.dp))
+
         when (state) {
             is UiState.Loading -> {
                 Text(
@@ -122,26 +157,38 @@ fun Page4(
             is UiState.Ready -> {
 
                 val user = (state as UiState.Ready).user
-
-                Text("Welcome" + user.name,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontFamily = BRS_Font,
+                if (!loginError) {
+                    Text(
+                        "Welcome " + user.name,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = BRS_Font,
                     )
-                Spacer(modifier.height(24.dp))
-                Text(user.city,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontFamily = BRS_Font,)
+                    Spacer(modifier.height(24.dp))
+                    Text(
+                        user.city,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = BRS_Font,
+                    )
+                }
+                else{
+                    Text(
+                        "Incorrect Email or Password",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color.Red,
+                        fontFamily = BRS_Font
+                    )
+                }
             }
             is UiState.Failed -> Text(
-                "Unable to load",
+                "Incorrect Email or Password",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = Color.Red,
                 fontFamily = BRS_Font
             )
         }
-
+        Spacer(Modifier.height(1.dp))
     }
 }
 
