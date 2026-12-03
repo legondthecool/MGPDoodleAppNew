@@ -4,9 +4,11 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nyp.scaffoldingapp.data.UserApi
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import java.net.SocketTimeoutException
 
 class UserViewModel() : ViewModel() {
 
@@ -23,18 +25,16 @@ class UserViewModel() : ViewModel() {
         viewModelScope.launch {
             _state.value = UiState.Loading
             try {
-                Log.d("DEBUG", "COROUTINE STARTED")
                 val user = UserApi.fetchUser()
-                Log.d("DEBUG", "FETCH COMPLETE")
                 _state.value = UiState.Ready(user)
-
-                Log.d("DEBUG", "SUCCESS")
+            } catch (e: SocketTimeoutException) {
+                _state.value = UiState.Failed("Connection Timed Out")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _state.value = UiState.Failed(
                     "Unable to load user data. Please check your connection and try again."
                 )
-
-                Log.d("DEBUG", "FAILURE", e)
             }
         }
     }

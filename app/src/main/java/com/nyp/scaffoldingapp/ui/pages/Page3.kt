@@ -1,6 +1,7 @@
 package com.nyp.scaffoldingapp.ui.pages
 
 import android.R.attr.tint
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -121,6 +122,7 @@ fun CanvasEditor(
         modifier = Modifier.fillMaxSize()
     ) {
 
+        BackHandler { onBack() }
         Row(
             modifier = Modifier
                 .fillMaxWidth()

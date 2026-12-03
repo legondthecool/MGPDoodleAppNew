@@ -25,9 +25,7 @@ object UserApi {
             readTimeout = TIMEOUT_MS
         }
         try {
-            Log.d("DEBUG", "Reading response")
             val body = connection.inputStream.bufferedReader().use { it.readText() }
-            Log.d("DEBUG", "Response received")
             parse(body)
         } finally {
             connection.disconnect()

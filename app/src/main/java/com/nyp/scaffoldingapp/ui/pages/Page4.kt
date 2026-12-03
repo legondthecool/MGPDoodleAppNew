@@ -181,12 +181,10 @@ fun Page4(
                     )
                 }
             }
-            is UiState.Failed -> Text(
-                "Incorrect Email or Password",
-                style = MaterialTheme.typography.bodySmall,
-                color = Color.Red,
-                fontFamily = BRS_Font
-            )
+            is UiState.Failed -> Column {
+//                Text(current.message) // inside when (val current = state)
+//                Button(onClick = { viewModel.load() }) { Text("Retry") }
+            }
         }
         Spacer(Modifier.height(1.dp))
     }
