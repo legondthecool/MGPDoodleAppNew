@@ -44,7 +44,7 @@ fun CanvaFunction(ID : Int, onClick: () -> Unit) {
 
 @Composable
 
-fun Page3() {
+fun Page3(selectedFont: String) {
     var canvasCount by rememberSaveable { mutableStateOf(0) }
     var selectedCanvas by rememberSaveable { mutableStateOf<Int?>(null) }
     Column (
@@ -100,7 +100,8 @@ fun Page3() {
             ) {
                 CanvasEditor(
                     canvasId = selectedCanvas!!,
-                    onBack = { selectedCanvas = null }
+                    onBack = { selectedCanvas = null },
+                    selectedFont = selectedFont
                 )
             }
         }
@@ -112,9 +113,10 @@ fun Page3() {
 @Composable
 fun CanvasEditor(
     canvasId: Int,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    selectedFont: String
 ) {
-    val BRS_Font = FontFamily(Font(R.font.brs))
+    val BRS_Font = getAppFont(selectedFont)
     var points by rememberSaveable {
         mutableStateOf(listOf<Offset>())
     }

@@ -37,8 +37,9 @@ fun Page4(
     navigateHome: () -> Unit,
     login: Boolean,
     onLoginChange: () -> Unit,
+    selectedFont: String,
 ) {
-    val BRS_Font = FontFamily(Font(R.font.brs))
+    val BRS_Font =  getAppFont(selectedFont)
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
     val state by userViewModel.state.collectAsState()

@@ -6,15 +6,17 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.*
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -36,14 +38,18 @@ fun Page2(
     darkMode: Boolean,
     onDarkModeChange: (Boolean) -> Unit,
     brightness: Float,
-    onBrightnessChange: (Float) -> Unit
+    onBrightnessChange: (Float) -> Unit,
+    selectedFont: String,
+    onFontChange: (String) -> Unit
 ) {
     Settings(
         modifier = modifier,
         darkMode = darkMode,
         onDarkModeChange = onDarkModeChange,
         brightness = brightness,
-        onBrightnessChange = onBrightnessChange
+        onBrightnessChange = onBrightnessChange,
+        selectedFont = selectedFont,
+        onFontChange = onFontChange
     )
 }
 
@@ -55,11 +61,11 @@ fun Settings(
     onDarkModeChange: (Boolean) -> Unit,
     brightness: Float,
     onBrightnessChange: (Float) -> Unit,
+    selectedFont: String,
+    onFontChange: (String) -> Unit,
 ) {
 
-    val BRS_Font = FontFamily(
-        Font(R.font.brs)
-    )
+    val BRS_Font = getAppFont(selectedFont)
     Spacer(modifier = Modifier.height(24.dp))
     Column(
         modifier.fillMaxSize().background(Brush.verticalGradient(
@@ -83,6 +89,8 @@ fun Settings(
         Spacer(Modifier.height(100.dp))
         BrightnessSlider(BRS_Font,brightness,onBrightnessChange)
         DarkSwitch(BRS_Font,darkMode,onDarkModeChange)
+        FontSelector(BRS_Font,selectedFont,onFontChange)
+
 //        ListItem(
 //            headlineContent = { Text("Dark Mode",fontFamily = BRS_Font,
 //                style = MaterialTheme.typography.headlineMedium) },
@@ -141,4 +149,65 @@ fun DarkSwitch(
             onDarkModeChange(it)
         }
     )
+}
+@Composable
+fun FontSelector(
+    font: FontFamily,
+    selectedFont: String,
+    onFontChange: (String) -> Unit
+) {
+    var expanded by rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    val fonts = listOf("Default(galafera)", "BRS", "Serif", "Cursive")
+
+    Column {
+        Text(
+            text = "Font Style",
+            fontFamily = font,
+            style = MaterialTheme.typography.headlineSmall
+        )
+
+        Box {
+            OutlinedButton(
+                onClick = { expanded = true }
+            ) {
+                Text(selectedFont)
+                Icon(
+                    Icons.Default.ArrowDropDown,
+                    contentDescription = "Select font"
+                )
+            }
+
+            DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false }
+            ) {
+                fonts.forEach { font ->
+                    DropdownMenuItem(
+                        text = {
+                            Text(font)
+                        },
+                        onClick = {
+                            onFontChange(font)
+                            expanded = false
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+@Composable
+fun getAppFont(selectedFont: String): FontFamily {
+    return when (selectedFont) {
+        "BRS" -> FontFamily(Font(R.font.brs))
+
+        "Serif" -> FontFamily.Serif
+
+        "Cursive" -> FontFamily.Cursive
+
+        else -> FontFamily(Font(R.font.galafera))
+    }
 }

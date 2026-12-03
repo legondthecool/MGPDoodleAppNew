@@ -30,6 +30,7 @@ import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
 import com.nyp.scaffoldingapp.ui.user.UserViewModel
 import kotlinx.coroutines.launch
+import kotlin.String
 
 /**
  * The four bottom tabs. An enum keeps the list in one place — add a tab here
@@ -47,7 +48,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            var darkMode by rememberSaveable { mutableStateOf(false) }
+            var darkMode by rememberSaveable {
+                mutableStateOf(false)
+            }
+            var selectedFont by rememberSaveable {
+                mutableStateOf("Default(galafera)")
+            }
             ScaffoldingTheme(
                 darkTheme = darkMode
             ) {
@@ -55,6 +61,10 @@ class MainActivity : ComponentActivity() {
                     darkMode = darkMode,
                     onDarkModeChange = {
                         darkMode = it
+                    },
+                    selectedFont = selectedFont,
+                    onFontChange = {
+                        selectedFont = it
                     }
                 )
             }
@@ -64,14 +74,19 @@ class MainActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppScaffold(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
+fun AppScaffold(
+    darkMode: Boolean,
+    onDarkModeChange: (Boolean) -> Unit,
+    selectedFont: String,
+    onFontChange: (String) -> Unit
+) {
     // rememberSaveable, not remember: the selected tab must survive a rotation.
-    val BRS_Font = FontFamily(
-        Font(R.font.brs)
-    )
+    val BRS_Font = getAppFont(selectedFont)
     val userViewModel: UserViewModel = viewModel()
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
-
+//    var darkMode by rememberSaveable {
+//        mutableStateOf(false)
+//    }
     var brightness by rememberSaveable {
         mutableFloatStateOf(0.5f)
     }
@@ -314,21 +329,24 @@ fun AppScaffold(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
             ) {
             }
             when (selectedTab) {
-                Tab.PAGE1 -> Page1()
+                Tab.PAGE1 -> Page1(selectedFont = selectedFont)
                 Tab.PAGE2 -> Page2(
                     darkMode = darkMode,
                     onDarkModeChange = onDarkModeChange,
                     brightness = brightness,
-                    onBrightnessChange = { brightness = it }
+                    onBrightnessChange = { brightness = it },
+                    selectedFont = selectedFont,
+                    onFontChange = onFontChange
                 )
 
-                Tab.PAGE3 -> Page3()
+                Tab.PAGE3 -> Page3(selectedFont = selectedFont)
                 Tab.PAGE4 -> Page4(
                     navigateHome = { selectedTab = Tab.PAGE1 },
                     login = login,
                     onLoginChange = {
                         login = true
-                    }
+                    } ,
+                    selectedFont = selectedFont
                 )
             }
         }

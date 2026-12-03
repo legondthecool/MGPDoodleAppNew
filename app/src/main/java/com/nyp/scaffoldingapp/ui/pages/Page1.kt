@@ -40,11 +40,9 @@ import com.nyp.scaffoldingapp.ui.user.UserViewModel
  * job — four labels is one section, four times.
  */
 @Composable
-fun Page1(userViewModel: UserViewModel = viewModel()) {
+fun Page1(userViewModel: UserViewModel = viewModel(),selectedFont: String) {
     val state by userViewModel.state.collectAsState()
-    val BRS_Font = FontFamily(
-        Font(R.font.brs)
-    )
+    val BRS_Font = getAppFont(selectedFont)
     Column(
         modifier = Modifier
             .fillMaxSize()
