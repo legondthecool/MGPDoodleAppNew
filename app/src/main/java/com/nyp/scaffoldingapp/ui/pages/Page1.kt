@@ -29,6 +29,7 @@ import com.nyp.scaffoldingapp.ui.user.UiState
 import com.nyp.scaffoldingapp.ui.user.UserViewModel
 
 
+
 /**
  * Pages 1 to 3 are placeholders. They exist so the navigation bar has
  * somewhere to go.
@@ -78,12 +79,13 @@ fun Page1(userViewModel: UserViewModel = viewModel()) {
             }
         }
 
-        HyperlinkText()
+        HyperlinkText("https://www.sketchbook.com/", "Doodle App")
     }
 }
 
 @Composable
-fun HyperlinkText() {
+fun HyperlinkText(link : String, linkText : String) {
+    val context = LocalContext.current
     val BRS_Font = FontFamily(
         Font(R.font.brs)
     )
@@ -93,7 +95,7 @@ fun HyperlinkText() {
         // Add hyperlink style and annotation
         pushStringAnnotation(
             tag = "URL",
-            annotation = "https://developer.android.com"
+            annotation = link
         )
         withStyle(
             style = SpanStyle(
@@ -103,7 +105,7 @@ fun HyperlinkText() {
                 textDecoration = TextDecoration.Underline
             )
         ) {
-            append("Doodle App")
+            append(linkText)
         }
         pop()
     }
@@ -111,12 +113,22 @@ fun HyperlinkText() {
     ClickableText(
         text = annotatedString,
         onClick = { offset ->
-            // Check if click position matches our annotation
-            annotatedString.getStringAnnotations(tag = "URL", start = offset, end = offset)
-                .firstOrNull()?.let { annotation ->
-                    // Open the link in browser
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(annotation.item))
+
+            annotatedString
+                .getStringAnnotations(
+                    tag = "URL",
+                    start = offset,
+                    end = offset
+                )
+                .firstOrNull()
+                ?.let { annotation ->
+
+                    val intent = Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse(annotation.item)
+                    )
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    context.startActivity(intent)
                 }
         }
     )
