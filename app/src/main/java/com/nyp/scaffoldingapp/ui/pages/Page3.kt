@@ -27,6 +27,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import com.nyp.scaffoldingapp.R
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.sp
 
 @Composable
 fun CanvaFunction(ID : Int, onClick: () -> Unit) {
@@ -36,9 +43,9 @@ fun CanvaFunction(ID : Int, onClick: () -> Unit) {
 @Composable
 
 fun Page3() {
-    val BRS_Font = FontFamily(Font(R.font.brs))
     var canvasCount by remember { mutableStateOf(0) }
     val scrollState = rememberScrollState()
+    var selectedCanvas by remember { mutableStateOf<Int?>(null) }
     Column (
         modifier = Modifier
             .fillMaxSize()
@@ -49,41 +56,125 @@ fun Page3() {
             )
             .verticalScroll(rememberScrollState())
     ) {
-
         Spacer(modifier = Modifier.height(100.dp))
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            repeat(canvasCount) {
+        if (selectedCanvas == null) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+            repeat(canvasCount) { index ->
                 Canvas(
                     modifier = Modifier
                         .padding(start = 18.dp)
                         .size(100.dp)
                         .background(Color.White)
+                        .clickable {
+                            selectedCanvas = index
+                        }
                 ) {
                 }
             }
-            Button(
-                onClick = {
-                    canvasCount++
-                },
-                modifier = Modifier
-                    .padding(start = 18.dp)
-                    .size(100.dp),
-                shape = RectangleShape,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Gray.copy(alpha = 0.5f)
-                )
+        Button(
+            onClick = {
+                canvasCount++
+            },
+            modifier = Modifier
+                .padding(start = 18.dp)
+                .size(100.dp),
+            shape = RectangleShape,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color.Gray.copy(alpha = 0.5f)
+            )
 
+        ) {
+            Icon(
+                imageVector = Icons.Default.Add,
+                contentDescription = " ",
+                modifier = Modifier.size(32.dp)
+            )
+        }
+        } } else {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                CanvasEditor(
+                    canvasId = selectedCanvas!!,
+                    onBack = { selectedCanvas = null }
+                )
+            }
+        }
+
+    }
+
+}
+
+@Composable
+fun CanvasEditor(
+    canvasId: Int,
+    onBack: () -> Unit
+) {
+    val BRS_Font = FontFamily(Font(R.font.brs))
+    var points by remember {
+        mutableStateOf(listOf<Offset>())
+    }
+    Column(
+        modifier = Modifier.fillMaxSize()
+    ) {
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+
+            Button(
+                onClick = onBack
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = " ",
-                    modifier = Modifier.size(32.dp)
+                    Icons.Default.ArrowBack,
+                    contentDescription = "Back"
+                )
+
+                Spacer(
+                    modifier = Modifier.width(8.dp)
+                )
+
+                Text(
+                    "Back",
+                    fontFamily = BRS_Font
+                )
+            }
+
+            Spacer(
+                modifier = Modifier.width(24.dp)
+            )
+
+            Text(
+                text = "Canvas ${canvasId + 1}",
+                fontSize = 24.sp,
+                fontFamily = BRS_Font,
+                color = Color.White
+            )
+        }
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(500.dp)
+                .background(Color.White)
+                .pointerInput(Unit) {
+                    detectDragGestures { change, _ ->
+                        points = points + change.position
+                    }
+                }
+        ) {
+            points.forEach { point ->
+                drawCircle(
+                    color = Color.Black,
+                    radius = 5f,
+                    center = point
                 )
             }
         }
     }
-
 }
