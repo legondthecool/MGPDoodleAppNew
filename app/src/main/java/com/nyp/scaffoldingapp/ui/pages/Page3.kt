@@ -30,6 +30,8 @@ import androidx.compose.ui.text.font.FontFamily
 import com.nyp.scaffoldingapp.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -136,7 +138,7 @@ fun CanvasEditor(
                 onClick = onBack
             ) {
                 Icon(
-                    Icons.Default.ArrowBack,
+                    imageVector = Icons.Default.ArrowBack,
                     contentDescription = "Back"
                 )
 
