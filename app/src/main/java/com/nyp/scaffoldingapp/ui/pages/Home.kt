@@ -53,10 +53,9 @@ fun Page1(
     val state by userViewModel.state.collectAsState()
     val expanded = rememberSaveable { mutableStateOf(false) }
     val BRS_Font = getAppFont(selectedFont)
-    Column(
+    Column (
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .background(
                 Brush.verticalGradient(
                     colors = listOf(Color.Red, Color.Green)
@@ -64,98 +63,161 @@ fun Page1(
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-            Spacer(Modifier.height(124.dp))
-            when (state) {
-                is UiState.Idle -> {
-                    Text(
-                        "Guest Account",
-                        fontFamily = BRS_Font,
-                        fontSize = 24.sp,
-                    )
-                }
-
-                is UiState.Ready -> {
-                    val user = (state as UiState.Ready).user
-                    Text(
-                        "Welcome " + user.name,
-                        fontFamily = BRS_Font,
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                }
-
-                is UiState.Loading -> {
-                    Text(
-                        "Loading Data",
-                        fontFamily = BRS_Font,
-                        fontSize = 32.sp,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = Color.Black
-                    )
-                }
-
-                is UiState.Failed -> {
-                    Text(
-                        "Guest Account (Cannot reach servers)",
-                        fontFamily = BRS_Font,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-
-        }
-        Spacer(modifier = Modifier.height(24.dp))
-        Image(painter = painterResource(id = R.drawable.colorpencil),
-            contentDescription = "Painting",
-            contentScale = ContentScale.Fit
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1000.dp)
-                .clip(shape = RectangleShape)
-                .background(Color.LightGray.copy(alpha = 0.5f))
-                .clickable { expanded.value = !expanded.value }
+        Column(
+            modifier = Modifier.verticalScroll(rememberScrollState())
         ) {
-            Column (
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.Top
+            Spacer(Modifier.height(88.dp))
+            Box(
+                modifier = Modifier.background(color = Color.White.copy(alpha = 0.5f))
+                    .fillMaxWidth().height(100.dp),
+                contentAlignment = Alignment.Center
             ) {
-                Text(
-                    "About",
-                    modifier = Modifier.padding(12.dp),
-                    textDecoration = TextDecoration.Underline,
-                    fontFamily = BRS_Font,
-                    fontSize = 36.sp,
-                )
-                Spacer(modifier = Modifier.height(5.dp))
-                Text(
-                    "When the Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus ad architecto cum distinctio eos est, eveniet fugiat labore nesciunt porro quis quod reiciendis, rerum sapiente ullam veniam vero. Aliquid dignissimos dolor eius enim eos, esse excepturi in obcaecati qui vitae voluptatem voluptatibus! Corporis delectus eum veritatis vero voluptatibus. Ab, qui.",
-                    modifier = Modifier.padding(12.dp),
-                    fontFamily = BRS_Font,
-                    fontSize = 16.sp
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                openURL("https://www.sketchbook.com/apps", "Official website", selectedFont)
-                Spacer(modifier = Modifier.height(10.dp))
+                when (state) {
+                    is UiState.Idle -> {
+                        Text(
+                            "Guest Account",
+                            fontFamily = BRS_Font,
+                            fontSize = 24.sp,
+                        )
+                    }
+
+                    is UiState.Ready -> {
+                        val user = (state as UiState.Ready).user
+                        Text(
+                            "Welcome " + user.name,
+                            fontFamily = BRS_Font,
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+
+                    is UiState.Loading -> {
+                        Text(
+                            "Loading Data",
+                            fontFamily = BRS_Font,
+                            fontSize = 32.sp,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = Color.Black
+                        )
+                    }
+
+                    is UiState.Failed -> {
+                        Text(
+                            "Guest Account (Cannot reach servers)",
+                            fontFamily = BRS_Font,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                }
+            }
+            Image(
+                painter = painterResource(id = R.drawable.colorpencil),
+                contentDescription = "Painting",
+                contentScale = ContentScale.Fit
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(shape = RectangleShape)
+                    .background(Color.LightGray.copy(alpha = 0.5f))
+                    .clickable { expanded.value = !expanded.value }
+            ) {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Top
                 ) {
-                    Button(
-                        onClick = {
-                            navigateToCanvas()
-                        },
-                        modifier = Modifier.width(250.dp).
-                            border(width = 5.dp, color = Color.Blue, shape = RoundedCornerShape(24.dp)),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color.Cyan.copy(alpha = 0.35f)),
-                        shape = RoundedCornerShape(24.dp)
+                    Text(
+                        "About",
+                        modifier = Modifier.padding(12.dp),
+                        textDecoration = TextDecoration.Underline,
+                        fontFamily = BRS_Font,
+                        fontSize = 36.sp,
+                    )
+                    Spacer(modifier = Modifier.height(5.dp))
+                    Text(
+                        "When the Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus ad architecto cum distinctio eos est, eveniet fugiat labore nesciunt porro quis quod reiciendis, rerum sapiente ullam veniam vero. Aliquid dignissimos dolor eius enim eos, esse excepturi in obcaecati qui vitae voluptatem voluptatibus! Corporis delectus eum veritatis vero voluptatibus. Ab, qui.",
+                        modifier = Modifier.padding(12.dp),
+                        fontFamily = BRS_Font,
+                        fontSize = 16.sp
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    openURL("https://www.sketchbook.com/apps", "Official website", selectedFont)
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Button(
+                            onClick = {
+                                navigateToCanvas()
+                            },
+                            modifier = Modifier.width(250.dp).border(
+                                width = 5.dp,
+                                color = Color.Blue,
+                                shape = RoundedCornerShape(24.dp)
+                            ),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color.Cyan.copy(
+                                    alpha = 0.35f
+                                )
+                            ),
+                            shape = RoundedCornerShape(24.dp)
+                        ) {
+                            Text(
+                                text = "Start drawing",
+                                modifier = Modifier.padding(all = 10.dp),
+                                color = Color.Blue,
+                                fontSize = 24.sp,
+                                fontFamily = BRS_Font,
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .fillMaxHeight()
+                            .clip(RoundedCornerShape(24.dp))
+                            .background(Color.Cyan.copy(alpha = 1f))
+                            .border(2.dp, Color.Cyan, RoundedCornerShape(24.dp))
+                            .padding(16.dp)
                     ) {
                         Text(
-                            text = "Start drawing",
+                            "Privacy and Policy: ",
                             modifier = Modifier.padding(all = 10.dp),
-                            color = Color.Blue,
                             fontSize = 24.sp,
-                            fontFamily = BRS_Font,
+                            fontFamily = BRS_Font
                         )
+                        Text(
+                            "Doodle is a doodling and sketching app. This policy explains what happens to the drawings you make on our canvases, what we store, and what we do not.",
+                            modifier = Modifier.padding(all = 10.dp),
+                            fontSize = 12.sp,
+                            fontFamily = BRS_Font
+                        )
+                        Text(
+                            "We do not collect your name, email, location, contacts, photos, or any device identifier.",
+                            modifier = Modifier.padding(all = 10.dp),
+                            fontSize = 12.sp,
+                            fontFamily = BRS_Font
+                        )
+                        Text(
+                            "Your canvases are stored locally on your device. They are not uploaded to a server and are not visible to us or to anyone else.",
+                            modifier = Modifier.padding(all = 10.dp),
+                            fontSize = 12.sp,
+                            fontFamily = BRS_Font
+                        )
+                        Text(
+                            "We do not sell, rent or share your data. There is no third party receiving it, because nothing leaves your device.",
+                            modifier = Modifier.padding(all = 10.dp),
+                            fontSize = 12.sp,
+                            fontFamily = BRS_Font
+                        )
+                        Text(
+                            "Doodle requests only the permissions it needs to draw.",
+                            modifier = Modifier.padding(all = 10.dp),
+                            fontSize = 12.sp,
+                            fontFamily = BRS_Font
+                        )
+
                     }
                 }
             }

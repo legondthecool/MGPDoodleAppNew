@@ -308,7 +308,8 @@ fun AppScaffold(
                         if (!login) {
                             Button(
                                 onClick = { selectedTab = Tab.PAGE4 },
-                                colors = ButtonDefaults.buttonColors(containerColor = Color.LightGray.copy(alpha = 0.35f))
+                                colors = ButtonDefaults.buttonColors(containerColor = Color.LightGray.copy(alpha = 0.35f)),
+                                modifier = Modifier.padding(horizontal = 15.dp)
                             ) {
                                 Text("Login", fontFamily = BRS_Font)
                                 Spacer(modifier = Modifier.width(5.dp))
@@ -321,7 +322,8 @@ fun AppScaffold(
                         else{
                             Button(
                                 onClick = { showLogoutDialog = true;},
-                                colors = ButtonDefaults.buttonColors(containerColor = Color.LightGray.copy(alpha = 0.35f))
+                                colors = ButtonDefaults.buttonColors(containerColor = Color.LightGray.copy(alpha = 0.35f)),
+                                modifier = Modifier.padding(horizontal = 15.dp)
                             ) {
                                 Text("Logout", fontFamily = BRS_Font)
                                 Spacer(modifier = Modifier.width(5.dp))
