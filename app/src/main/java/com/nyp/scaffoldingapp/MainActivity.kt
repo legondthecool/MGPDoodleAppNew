@@ -19,7 +19,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -30,19 +32,16 @@ import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
 import com.nyp.scaffoldingapp.ui.user.UserViewModel
 import kotlinx.coroutines.launch
 import kotlin.String
-
-/**
- * The four bottom tabs. An enum keeps the list in one place — add a tab here
- * and the navigation bar updates itself.
- */
-
 enum class Tab(val label: String, @DrawableRes val icon: Int) {
     PAGE1("Page 1", R.drawable.ic_home),
     PAGE2("Page 2", R.drawable.ic_email),
     PAGE3("Page 3", R.drawable.ic_list),
     PAGE4("Page 4", R.drawable.ic_star)
 }
-
+enum class BackgroundMode {
+    NORMAL,
+    COLORFUL
+}
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +51,9 @@ class MainActivity : ComponentActivity() {
             }
             var selectedFont by rememberSaveable {
                 mutableStateOf("Default(galafera)")
+            }
+            var backgroundMode by rememberSaveable {
+                mutableStateOf(BackgroundMode.COLORFUL)
             }
             ScaffoldingTheme(
                 darkTheme = darkMode
@@ -64,7 +66,9 @@ class MainActivity : ComponentActivity() {
                     selectedFont = selectedFont,
                     onFontChange = {
                         selectedFont = it
-                    }
+                    },
+                    backgroundMode = backgroundMode,
+                    onBackgroundChange = {backgroundMode = it}
                 )
             }
         }
@@ -77,7 +81,9 @@ fun AppScaffold(
     darkMode: Boolean,
     onDarkModeChange: (Boolean) -> Unit,
     selectedFont: String,
-    onFontChange: (String) -> Unit
+    onFontChange: (String) -> Unit,
+    backgroundMode: BackgroundMode,
+    onBackgroundChange: (BackgroundMode) -> Unit
 ) {
     val BRS_Font = getAppFont(selectedFont)
     val userViewModel: UserViewModel = viewModel()
@@ -132,7 +138,7 @@ fun AppScaffold(
             showExitDialog = true
         } else {
             selectedTab = Tab.PAGE1
-    }}
+        }}
     if (showExitDialog) {
 
         AlertDialog(
@@ -234,7 +240,7 @@ fun AppScaffold(
                         )
                     },
 
-                )
+                    )
 
                 if (!login) {
                     NavigationDrawerItem(
@@ -283,11 +289,11 @@ fun AppScaffold(
             topBar = {
                 TopAppBar(
                     title = { Text("Doodle",
-                            fontWeight = FontWeight.ExtraBold,
-                            fontFamily = BRS_Font,
-                            color = Color.White
-                        )},
-                        colors = TopAppBarDefaults.topAppBarColors(
+                        fontWeight = FontWeight.ExtraBold,
+                        fontFamily = BRS_Font,
+                        color = Color.White
+                    )},
+                    colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Black
                     ),
                     navigationIcon = {
@@ -338,12 +344,17 @@ fun AppScaffold(
             }
         ) { padding ->
 
-            Box(
+                Box(
                 Modifier
                     .padding(padding)
                     .fillMaxSize()
-            ) {
-            }
+                    .background(
+                        getAppBackground(
+                            page = selectedTab,
+                            backgroundMode = backgroundMode,
+                        )
+                    )
+                )
             when (selectedTab) {
                 Tab.PAGE1 -> Page1(
                     navigateToCanvas = { selectedTab = Tab.PAGE3 },
@@ -355,7 +366,9 @@ fun AppScaffold(
                     brightness = brightness,
                     onBrightnessChange = { brightness = it },
                     selectedFont = selectedFont,
-                    onFontChange = onFontChange
+                    onFontChange = onFontChange,
+                    backgroundMode = backgroundMode,
+                    onBackgroundChange = onBackgroundChange
                 )
 
                 Tab.PAGE3 -> Page3(selectedFont = selectedFont)
@@ -378,5 +391,38 @@ fun Status(loading: Boolean) {
         Text("Loading...")
     } else {
         Text("Done")
+    }
+}
+@Composable
+fun getAppBackground(
+    page: Tab,
+    backgroundMode: BackgroundMode
+): Brush {
+
+    // Normal mode: black or white
+    if (backgroundMode == BackgroundMode.NORMAL) {
+        return SolidColor(
+            Color.Transparent,
+        )
+    }
+
+    // Colorful mode: individual page gradients
+    return when (page) {
+
+        Tab.PAGE1 -> Brush.verticalGradient(
+            listOf(Color.Red, Color.Green)
+        )
+
+        Tab.PAGE2 -> Brush.verticalGradient(
+            listOf(Color.Green, Color.Blue)
+        )
+
+        Tab.PAGE3 -> Brush.verticalGradient(
+            listOf(Color.Blue, Color.Magenta)
+        )
+
+        Tab.PAGE4 -> Brush.verticalGradient(
+            listOf(Color.LightGray, Color.LightGray)
+        )
     }
 }

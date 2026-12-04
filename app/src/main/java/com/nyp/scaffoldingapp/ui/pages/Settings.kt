@@ -17,12 +17,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import com.nyp.scaffoldingapp.BackgroundMode
 import com.nyp.scaffoldingapp.R
+import com.nyp.scaffoldingapp.getAppBackground
 
 /**
  * Pages 1 to 3 are placeholders. They exist so the navigation bar has
@@ -40,7 +40,9 @@ fun Page2(
     brightness: Float,
     onBrightnessChange: (Float) -> Unit,
     selectedFont: String,
-    onFontChange: (String) -> Unit
+    onFontChange: (String) -> Unit,
+    backgroundMode: BackgroundMode,
+    onBackgroundChange: (BackgroundMode) -> Unit
 ) {
     Settings(
         modifier = modifier,
@@ -49,7 +51,10 @@ fun Page2(
         brightness = brightness,
         onBrightnessChange = onBrightnessChange,
         selectedFont = selectedFont,
-        onFontChange = onFontChange
+        onFontChange = onFontChange,
+        backgroundMode = backgroundMode,
+        onBackgroundChange = onBackgroundChange
+
     )
 }
 
@@ -63,21 +68,23 @@ fun Settings(
     onBrightnessChange: (Float) -> Unit,
     selectedFont: String,
     onFontChange: (String) -> Unit,
+    backgroundMode: BackgroundMode,
+    onBackgroundChange: (BackgroundMode) -> Unit,
 ) {
 
     val BRS_Font = getAppFont(selectedFont)
     Spacer(modifier = Modifier.height(24.dp))
     Column(
-        modifier.fillMaxSize().background(Brush.verticalGradient(
-            colors = listOf(Color.Green, Color.Blue)
-        )),
+        modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Bottom,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text("Settings",fontFamily = BRS_Font,style = MaterialTheme.typography.headlineMedium)
     }
     Column(
-        modifier.padding(40.dp).verticalScroll(rememberScrollState()),
+        modifier.padding(40.dp)
+
+            .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.SpaceEvenly,
         horizontalAlignment = Alignment.Start
     ){
@@ -85,6 +92,8 @@ fun Settings(
         BrightnessSlider(BRS_Font,brightness,onBrightnessChange)
         DarkSwitch(BRS_Font,darkMode,onDarkModeChange)
         FontSelector(BRS_Font,selectedFont,onFontChange)
+        BackgroundSelector(BRS_Font,backgroundMode,
+            onBackgroundChange)
     }
 }
 @Composable
@@ -187,3 +196,75 @@ fun getAppFont(selectedFont: String): FontFamily {
         else -> FontFamily(Font(R.font.galafera))
     }
 }
+@Composable
+fun BackgroundSelector(
+    font: FontFamily,
+    backgroundMode: BackgroundMode,
+    onBackgroundChange: (BackgroundMode) -> Unit
+) {
+
+    var expanded by rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    val backgrounds = listOf(
+        "Normal",
+        "Colorful"
+    )
+
+    Column {
+
+        Text(
+            text = "Background Style",
+            fontFamily = font,
+            style = MaterialTheme.typography.headlineSmall
+        )
+
+        Box {
+
+            OutlinedButton(
+                onClick = { expanded = true }
+            ) {
+                Text(
+                    if (backgroundMode == BackgroundMode.NORMAL)
+                        "Normal"
+                    else
+                        "Colorful"
+                )
+
+                Icon(
+                    Icons.Default.ArrowDropDown,
+                    contentDescription = "Select background"
+                )
+            }
+
+            DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false }
+            ) {
+
+                backgrounds.forEach { background ->
+
+                    DropdownMenuItem(
+                        text = {
+                            Text(background)
+                        },
+
+                        onClick = {
+                            onBackgroundChange(
+                                if (background == "Normal")
+                                    BackgroundMode.NORMAL
+                                else
+                                    BackgroundMode.COLORFUL
+                            )
+
+                            expanded = false
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+
+
