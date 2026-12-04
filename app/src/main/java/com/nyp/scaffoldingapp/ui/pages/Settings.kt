@@ -1,7 +1,5 @@
 package com.nyp.scaffoldingapp.ui.pages
 
-import android.app.Activity
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.rememberScrollState
@@ -18,13 +16,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import com.nyp.scaffoldingapp.BackgroundMode
 import com.nyp.scaffoldingapp.R
-import com.nyp.scaffoldingapp.getAppBackground
 
 /**
  * Pages 1 to 3 are placeholders. They exist so the navigation bar has
@@ -76,13 +71,6 @@ fun Settings(
     val BRS_Font = getAppFont(selectedFont)
     Spacer(modifier = Modifier.height(24.dp))
     Column(
-        modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Bottom,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text("Settings",fontFamily = BRS_Font,style = MaterialTheme.typography.headlineMedium)
-    }
-    Column(
         modifier.padding(40.dp)
 
             .verticalScroll(rememberScrollState()),
@@ -90,36 +78,10 @@ fun Settings(
         horizontalAlignment = Alignment.Start
     ){
         Spacer(Modifier.height(100.dp))
-        BrightnessSlider(BRS_Font,brightness,onBrightnessChange)
         DarkSwitch(BRS_Font,darkMode,onDarkModeChange)
         FontSelector(BRS_Font,selectedFont,onFontChange)
         BackgroundSelector(BRS_Font,backgroundMode,
             onBackgroundChange)
-    }
-}
-@Composable
-fun BrightnessSlider(
-    font: FontFamily,
-    brightness: Float,
-    onBrightnessChange: (Float) -> Unit) {
-    val brightnessActivity = LocalContext.current as? Activity
-
-    Column {
-        Text(
-            text = "Brightness: ${(brightness * 100).toInt()}%",
-            fontFamily = font,
-            style = MaterialTheme.typography.headlineSmall
-        )
-
-        Slider(
-            value = brightness,
-            onValueChange = { onBrightnessChange(it)
-                brightnessActivity?.window?.let { window -> val layoutWindow = window.attributes
-                    layoutWindow.screenBrightness = it
-                    window.attributes = layoutWindow
-                }
-            }
-        )
     }
 }
 @Composable

@@ -1,6 +1,5 @@
 package com.nyp.scaffoldingapp.ui.pages
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -74,7 +73,7 @@ fun Page4(
     }
     Spacer(Modifier.height(15.dp))
     Column(
-        modifier.fillMaxSize().background(Color.LightGray).verticalScroll(rememberScrollState()).border(width = 12.dp, color = Color.Gray, shape = RectangleShape),
+        modifier.fillMaxSize().verticalScroll(rememberScrollState()).border(width = 12.dp, color = Color.Gray, shape = RectangleShape),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -87,7 +86,7 @@ fun Page4(
         Text(
             "Log in to your account",
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = Color.Gray,
             fontFamily = BRS_Font
         )
 

@@ -19,7 +19,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -42,11 +41,6 @@ fun Page3(selectedFont: String,  viewModel: CanvasViewModel = viewModel()) {
     Column (
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(Color.Blue, Color.Magenta)
-                )
-            )
             .verticalScroll(rememberScrollState())
     ) {
         Spacer(modifier = Modifier.height(100.dp))

@@ -9,7 +9,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.ClickableText
@@ -26,8 +25,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
@@ -56,12 +53,7 @@ fun Page1(
     val BRS_Font = getAppFont(selectedFont)
     Column (
         modifier = Modifier
-            .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(Color.Red, Color.Green)
-                )
-            ),
+            .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Column(
@@ -185,36 +177,42 @@ fun Page1(
                         Text(
                             "Privacy and Policy: ",
                             modifier = Modifier.padding(all = 10.dp),
+                            color  = Color.Black,
                             fontSize = 24.sp,
                             fontFamily = BRS_Font
                         )
                         Text(
                             "Doodle is a doodling and sketching app. This policy explains what happens to the drawings you make on our canvases, what we store, and what we do not.",
                             modifier = Modifier.padding(all = 10.dp),
+                            color  = Color.Black,
                             fontSize = 12.sp,
                             fontFamily = BRS_Font
                         )
                         Text(
                             "We do not collect your name, email, location, contacts, photos, or any device identifier.",
                             modifier = Modifier.padding(all = 10.dp),
+                            color  = Color.Black,
                             fontSize = 12.sp,
                             fontFamily = BRS_Font
                         )
                         Text(
                             "Your canvases are stored locally on your device. They are not uploaded to a server and are not visible to us or to anyone else.",
                             modifier = Modifier.padding(all = 10.dp),
+                            color  = Color.Black,
                             fontSize = 12.sp,
                             fontFamily = BRS_Font
                         )
                         Text(
                             "We do not sell, rent or share your data. There is no third party receiving it, because nothing leaves your device.",
                             modifier = Modifier.padding(all = 10.dp),
+                            color  = Color.Black,
                             fontSize = 12.sp,
                             fontFamily = BRS_Font
                         )
                         Text(
                             "Doodle requests only the permissions it needs to draw.",
                             modifier = Modifier.padding(all = 10.dp),
+                            color  = Color.Black,
                             fontSize = 12.sp,
                             fontFamily = BRS_Font
                         )
