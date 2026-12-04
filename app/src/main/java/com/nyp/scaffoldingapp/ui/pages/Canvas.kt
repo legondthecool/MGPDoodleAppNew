@@ -36,7 +36,6 @@ import com.nyp.scaffoldingapp.canvas.CanvasData
 import com.nyp.scaffoldingapp.canvas.CanvasViewModel
 
 @Composable
-
 fun Page3(selectedFont: String,  viewModel: CanvasViewModel = viewModel()) {
     var selectedCanvas by rememberSaveable { mutableStateOf<Int?>(null) }
     val canvasCount = viewModel.canvases
@@ -187,11 +186,9 @@ fun CanvasEditor(
                 .clipToBounds()
                 .pointerInput(canvasId?.id) {
                     detectDragGestures { change, _ ->
-                        val widthPx = size.width
-                        val heightPx = size.height
                         val clamped = Offset(
-                            x = change.position.x.coerceIn(0f, widthPx.toFloat()),
-                            y = change.position.y.coerceIn(0f, heightPx.toFloat())
+                            x = (change.position.x / size.width).coerceIn(0f, 1f),
+                            y = (change.position.y / size.height).coerceIn(0f, 1f)
                         )
                         if (!eraserMode) {
                             viewModel.addPoint(canvasId!!.id, clamped)
@@ -205,7 +202,7 @@ fun CanvasEditor(
                 drawCircle(
                     color = Color.Black,
                     radius = 10f, // brush size
-                    center = point
+                    center = Offset(point.x * size.width, point.y * size.height)
                 )
             }
         }
