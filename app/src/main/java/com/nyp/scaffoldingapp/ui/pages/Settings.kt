@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -17,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -71,7 +73,6 @@ fun Settings(
     backgroundMode: BackgroundMode,
     onBackgroundChange: (BackgroundMode) -> Unit,
 ) {
-
     val BRS_Font = getAppFont(selectedFont)
     Spacer(modifier = Modifier.height(24.dp))
     Column(
@@ -158,7 +159,7 @@ fun FontSelector(
             OutlinedButton(
                 onClick = { expanded = true }
             ) {
-                Text(selectedFont)
+                Text(selectedFont, fontFamily = font)
                 Icon(
                     Icons.Default.ArrowDropDown,
                     contentDescription = "Select font"
@@ -167,15 +168,16 @@ fun FontSelector(
 
             DropdownMenu(
                 expanded = expanded,
-                onDismissRequest = { expanded = false }
+                onDismissRequest = { expanded = false },
+                shape = RoundedCornerShape(size = 24.dp)
             ) {
-                fonts.forEach { font ->
+                fonts.forEach { fontName ->
                     DropdownMenuItem(
                         text = {
-                            Text(font)
+                            Text(fontName, fontFamily = font)
                         },
                         onClick = {
-                            onFontChange(font)
+                            onFontChange(fontName)
                             expanded = false
                         }
                     )
@@ -240,11 +242,10 @@ fun BackgroundSelector(
 
             DropdownMenu(
                 expanded = expanded,
-                onDismissRequest = { expanded = false }
+                onDismissRequest = { expanded = false },
+                shape = RoundedCornerShape(size = 24.dp)
             ) {
-
                 backgrounds.forEach { background ->
-
                     DropdownMenuItem(
                         text = {
                             Text(background)
@@ -257,7 +258,6 @@ fun BackgroundSelector(
                                 else
                                     BackgroundMode.COLORFUL
                             )
-
                             expanded = false
                         }
                     )
