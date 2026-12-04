@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -217,7 +218,14 @@ fun Page1(
                             fontSize = 12.sp,
                             fontFamily = BRS_Font
                         )
-
+                        Spacer(modifier = Modifier.height(24.dp))
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            HyperlinkText("https://www.sketchbook.com/apps", "Doodle", selectedFont)
+                        }
                     }
                 }
             }
@@ -239,7 +247,7 @@ fun HyperlinkText(link : String, linkText : String, selectedFont : String) {
             style = SpanStyle(
                 fontFamily = BRS_Font,
                 color = Color.Blue,
-                fontSize = 18.sp,
+                fontSize = 24.sp,
                 textDecoration = TextDecoration.Underline
             )
         ) {
