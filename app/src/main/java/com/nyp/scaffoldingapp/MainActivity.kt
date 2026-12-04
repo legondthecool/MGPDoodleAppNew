@@ -80,25 +80,13 @@ fun AppScaffold(
     selectedFont: String,
     onFontChange: (String) -> Unit
 ) {
-    // rememberSaveable, not remember: the selected tab must survive a rotation.
     val BRS_Font = getAppFont(selectedFont)
     val userViewModel: UserViewModel = viewModel()
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
-//    var darkMode by rememberSaveable {
-//        mutableStateOf(false)
-//    }
-    var brightness by rememberSaveable {
-        mutableFloatStateOf(0.5f)
-    }
-    var isLoggedIn by rememberSaveable {
-        mutableStateOf(false)
-    }
-    var showLogoutDialog by rememberSaveable {
-        mutableStateOf(false)
-    }
+    var brightness by rememberSaveable { mutableFloatStateOf(0.5f) }
+    var showLogoutDialog by rememberSaveable { mutableStateOf(false) }
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     var login by rememberSaveable{mutableStateOf(false)}
-    val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
     var showExitDialog by rememberSaveable { mutableStateOf(false) }
     val activity = LocalContext.current as? Activity
