@@ -317,7 +317,7 @@ fun AppScaffold(
                                 colors = ButtonDefaults.buttonColors(containerColor = Color.LightGray.copy(alpha = 0.35f)),
                                 modifier = Modifier.padding(horizontal = 15.dp)
                             ) {
-                                Text("Login", fontFamily = BRS_Font)
+                                Text("Login",color = Color.White, fontFamily = BRS_Font)
                                 Spacer(modifier = Modifier.width(5.dp))
                                 Icon(
                                     imageVector =  Icons.Default.Login,
@@ -331,7 +331,7 @@ fun AppScaffold(
                                 colors = ButtonDefaults.buttonColors(containerColor = Color.LightGray.copy(alpha = 0.35f)),
                                 modifier = Modifier.padding(horizontal = 15.dp)
                             ) {
-                                Text("Logout", fontFamily = BRS_Font)
+                                Text("Logout", color = Color.White, fontFamily = BRS_Font)
                                 Spacer(modifier = Modifier.width(5.dp))
                                 Icon(
                                     imageVector = Icons.Default.Logout,
