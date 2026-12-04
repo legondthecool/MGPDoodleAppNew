@@ -75,11 +75,6 @@ fun Settings(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text("Settings",fontFamily = BRS_Font,style = MaterialTheme.typography.headlineMedium)
-//        Text(
-//            "",
-//            style = MaterialTheme.typography.bodyLarge,
-//            color = MaterialTheme.colorScheme.onSurfaceVariant
-//        )
     }
     Column(
         modifier.padding(40.dp).verticalScroll(rememberScrollState()),
@@ -90,25 +85,6 @@ fun Settings(
         BrightnessSlider(BRS_Font,brightness,onBrightnessChange)
         DarkSwitch(BRS_Font,darkMode,onDarkModeChange)
         FontSelector(BRS_Font,selectedFont,onFontChange)
-
-//        ListItem(
-//            headlineContent = { Text("Dark Mode",fontFamily = BRS_Font,
-//                style = MaterialTheme.typography.headlineMedium) },
-//            supportingContent = {
-//                Text("Enable dark theme")
-//            },
-//            leadingContent = {
-//                Icon(Icons.Default.DarkMode, null)
-//            },
-//            trailingContent = {
-//                Switch(
-//                    checked = darkMode,
-//                    onCheckedChange = {
-//                        darkMode = it
-//                    }
-//                )
-//            }
-//        )
     }
 }
 @Composable

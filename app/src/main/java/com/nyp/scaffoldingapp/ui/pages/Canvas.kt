@@ -99,7 +99,7 @@ fun Page3(selectedFont: String,  viewModel: CanvasViewModel = viewModel()) {
                 )
             }
         }
-
+        Spacer(modifier = Modifier.height(12.dp))
     }
 
 }

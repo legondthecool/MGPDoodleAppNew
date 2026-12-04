@@ -6,7 +6,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.BorderColor
@@ -20,8 +19,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -318,7 +315,10 @@ fun AppScaffold(
             ) {
             }
             when (selectedTab) {
-                Tab.PAGE1 -> Page1(selectedFont = selectedFont)
+                Tab.PAGE1 -> Page1(
+                    navigateToCanvas = { selectedTab = Tab.PAGE3 },
+                    selectedFont = selectedFont
+                )
                 Tab.PAGE2 -> Page2(
                     darkMode = darkMode,
                     onDarkModeChange = onDarkModeChange,

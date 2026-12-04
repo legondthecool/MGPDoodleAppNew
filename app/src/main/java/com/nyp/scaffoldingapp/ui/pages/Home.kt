@@ -5,6 +5,7 @@ import android.net.Uri
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -23,6 +24,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
@@ -31,8 +33,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -44,7 +44,11 @@ import com.nyp.scaffoldingapp.ui.user.UserViewModel
 import java.net.SocketTimeoutException
 
 @Composable
-fun Page1(userViewModel: UserViewModel = viewModel(),selectedFont: String) {
+fun Page1(
+    userViewModel: UserViewModel = viewModel(),
+    selectedFont: String,
+    navigateToCanvas: () -> Unit
+) {
     val state by userViewModel.state.collectAsState()
     val expanded = rememberSaveable { mutableStateOf(false) }
     val BRS_Font = getAppFont(selectedFont)
@@ -66,7 +70,6 @@ fun Page1(userViewModel: UserViewModel = viewModel(),selectedFont: String) {
                     "Guest Account",
                     fontFamily = BRS_Font,
                     fontSize = 24.sp,
-                    color = Color.Black
                 )
             }
             is UiState.Ready -> {
@@ -88,27 +91,26 @@ fun Page1(userViewModel: UserViewModel = viewModel(),selectedFont: String) {
                     "Guest Account (Cannot reach servers)",
                     fontFamily = BRS_Font,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.Black
                 )
             }
         }
 
         HyperlinkText("https://www.sketchbook.com/", "Doodle App", selectedFont)
         Spacer(modifier = Modifier.height(24.dp))
-        Image(painter = painterResource(id = R.drawable.paint),
+        Image(painter = painterResource(id = R.drawable.colorpencil),
             contentDescription = "Painting",
-            contentScale = ContentScale.Fit,
-            modifier = Modifier.size(250.dp)
+            contentScale = ContentScale.Fit
         )
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(500.dp)
-                .clip(shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                .height(1000.dp)
+                .clip(shape = RectangleShape)
                 .background(Color.LightGray.copy(alpha = 0.5f))
                 .clickable { expanded.value = !expanded.value }
         ) {
             Column (
+                modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.Top
             ) {
                 Text(
@@ -117,7 +119,6 @@ fun Page1(userViewModel: UserViewModel = viewModel(),selectedFont: String) {
                     textDecoration = TextDecoration.Underline,
                     fontFamily = BRS_Font,
                     fontSize = 36.sp,
-                    color = Color.Black
                 )
                 Spacer(modifier = Modifier.height(5.dp))
                 Text(
@@ -128,6 +129,29 @@ fun Page1(userViewModel: UserViewModel = viewModel(),selectedFont: String) {
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 openURL("https://www.sketchbook.com/apps", "Official website", selectedFont)
+                Spacer(modifier = Modifier.height(10.dp))
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Button(
+                        onClick = {
+                            navigateToCanvas()
+                        },
+                        modifier = Modifier.width(250.dp).
+                            border(width = 5.dp, color = Color.Blue, shape = RoundedCornerShape(24.dp)),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color.Cyan.copy(alpha = 0.35f)),
+                        shape = RoundedCornerShape(24.dp)
+                    ) {
+                        Text(
+                            text = "Start drawing",
+                            modifier = Modifier.padding(all = 10.dp),
+                            color = Color.Blue,
+                            fontSize = 24.sp,
+                            fontFamily = BRS_Font,
+                        )
+                    }
+                }
             }
         }
 
@@ -230,7 +254,7 @@ fun openURL(URLName : String, ClickableText : String, selectedFont : String) {
         )
 
         Image(
-            modifier = Modifier.size(12.dp),
+            modifier = Modifier.size(24.dp),
             painter = painterResource(id = R.drawable.sketch),
             contentDescription = "Sketch",
         )
