@@ -1,6 +1,7 @@
 package com.nyp.scaffoldingapp.ui.pages
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -18,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -70,9 +72,9 @@ fun Page4(
             }
         }
     }
-
+    Spacer(Modifier.height(15.dp))
     Column(
-        modifier.fillMaxSize().background(Color.LightGray).verticalScroll(rememberScrollState()),
+        modifier.fillMaxSize().background(Color.LightGray).verticalScroll(rememberScrollState()).border(width = 12.dp, color = Color.Gray, shape = RectangleShape),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -81,7 +83,7 @@ fun Page4(
             contentDescription = " ",
             modifier = Modifier.size(48.dp)
         )
-        Spacer(Modifier.height(100.dp))
+        Spacer(Modifier.height(125.dp))
         Text(
             "Log in to your account",
             style = MaterialTheme.typography.bodyMedium,

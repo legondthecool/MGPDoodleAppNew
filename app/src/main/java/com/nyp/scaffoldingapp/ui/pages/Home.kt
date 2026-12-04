@@ -134,7 +134,7 @@ fun Page1(
                     )
                     Spacer(modifier = Modifier.height(5.dp))
                     Text(
-                        "When the Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus ad architecto cum distinctio eos est, eveniet fugiat labore nesciunt porro quis quod reiciendis, rerum sapiente ullam veniam vero. Aliquid dignissimos dolor eius enim eos, esse excepturi in obcaecati qui vitae voluptatem voluptatibus! Corporis delectus eum veritatis vero voluptatibus. Ab, qui.",
+                        "Doodle is a simple sketching app for quick ideas and drawings. Pick a canvas and draw with your finger or stylus, switching between pen and eraser as you go. Your sketches are saved on your device, ready when you come back.",
                         modifier = Modifier.padding(12.dp),
                         fontFamily = BRS_Font,
                         fontSize = 16.sp
