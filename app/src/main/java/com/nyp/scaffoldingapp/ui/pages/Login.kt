@@ -117,7 +117,7 @@ fun Page4(
                 },
                 modifier = Modifier.width(240.dp).height(56.dp)
             ) {
-                Text("Log in", fontFamily = BRS_Font)
+                Text("Log in", color = Color.Black, fontFamily = BRS_Font)
             }
         }
         else {
@@ -128,7 +128,7 @@ fun Page4(
                 },
                 modifier = Modifier.width(240.dp).height(56.dp)
             ) {
-                Text("Retry", fontFamily = BRS_Font)
+                Text("Retry", color = Color.Black, fontFamily = BRS_Font)
             }
         }
 
