@@ -40,6 +40,8 @@ fun Page4(
     val state by userViewModel.state.collectAsState()
     var loginError by rememberSaveable { mutableStateOf(false) }
     var loginAttempt by rememberSaveable { mutableStateOf(false) }
+    var showWelcomeDialog by rememberSaveable { mutableStateOf(false)
+    }
     LaunchedEffect(state, loginAttempt) {
 
         if (
@@ -58,6 +60,7 @@ fun Page4(
                     password == user.password
                 ) {
                     onLoginChange()
+                    showWelcomeDialog = true
                     navigateHome()
                 } else {
                     loginError = true
@@ -91,6 +94,7 @@ fun Page4(
             value = email,
             onValueChange = { email = it },
             label = { Text("Email") },
+            modifier = Modifier.width(300.dp),
             singleLine = true
         )
         Spacer(Modifier.height(18.dp))
@@ -98,6 +102,7 @@ fun Page4(
             value = password,
             onValueChange = { password = it },
             label = { Text("Password") },
+            modifier = Modifier.width(300.dp),
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             singleLine = true
@@ -160,19 +165,24 @@ fun Page4(
 
                 val user = (state as UiState.Ready).user
                 if (!loginError) {
-                    Text(
-                        "Welcome " + user.name,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontFamily = BRS_Font,
-                    )
-                    Spacer(modifier.height(24.dp))
-                    Text(
-                        user.city,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontFamily = BRS_Font,
-                    )
+                    if (showWelcomeDialog) {
+                        AlertDialog(
+                            onDismissRequest = { showWelcomeDialog = false },
+                            title = { Text("Welcome") },
+                            text = { Text("Welcome ${user.name}!") },
+                            confirmButton = {
+                                TextButton(
+                                    onClick = {
+                                        showWelcomeDialog = false
+                                        onLoginChange()
+                                        navigateHome()
+                                    }
+                                ) {
+                                    Text("OK")
+                                }
+                            }
+                        )
+                    }
                 }
                 else{
                     Text(
@@ -211,6 +221,7 @@ fun Page4(
         Spacer(Modifier.height(1.dp))
     }
 }
+
 
 
 

@@ -5,11 +5,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.BorderColor
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Login
 import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Settings
@@ -169,7 +171,6 @@ fun AppScaffold(
     }
     ModalNavigationDrawer(
         drawerState = drawerState,
-
         drawerContent = {
             ModalDrawerSheet(drawerContainerColor = Color.Black.copy(alpha = 0.7f)) {
 
@@ -182,7 +183,7 @@ fun AppScaffold(
 
                 NavigationDrawerItem(
                     label = { Text("Home", fontFamily = BRS_Font) },
-                    selected = true,
+                    selected = selectedTab == Tab.PAGE1,
                     onClick = {
                         selectedTab = Tab.PAGE1
                         scope.launch {
@@ -200,7 +201,7 @@ fun AppScaffold(
                 //settings
                 NavigationDrawerItem(
                     label = { Text("Settings", fontFamily = BRS_Font) },
-                    selected = false,
+                    selected = selectedTab == Tab.PAGE2,
                     onClick = {
                         selectedTab = Tab.PAGE2
                         scope.launch {
@@ -218,7 +219,7 @@ fun AppScaffold(
 
                 NavigationDrawerItem(
                     label = { Text("Sketch", fontFamily = BRS_Font)},
-                    selected = false,
+                    selected = selectedTab == Tab.PAGE3,
                     onClick = {
                         selectedTab = Tab.PAGE3
                         scope.launch {
@@ -238,7 +239,7 @@ fun AppScaffold(
                 if (!login) {
                     NavigationDrawerItem(
                         label = { Text("Log in", fontFamily = BRS_Font) },
-                        selected = false,
+                        selected = selectedTab == Tab.PAGE4,
                         onClick = {
                             selectedTab = Tab.PAGE4
                             scope.launch {
@@ -257,9 +258,8 @@ fun AppScaffold(
                 else {
                     NavigationDrawerItem(
                         label = { Text("Log out", fontFamily = BRS_Font) },
-                        selected = false,
+                        selected = selectedTab == Tab.PAGE4,
                         onClick = {
-                            selectedTab = Tab.PAGE1
                             showLogoutDialog = true;
                             scope.launch {
                                 drawerState.close()
@@ -282,7 +282,7 @@ fun AppScaffold(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("Doodle application",
+                    title = { Text("Doodle",
                             fontWeight = FontWeight.ExtraBold,
                             fontFamily = BRS_Font,
                             color = Color.White
@@ -299,9 +299,37 @@ fun AppScaffold(
                             }
                         ) {
                             Icon(
-                                Icons.Default.Menu,
+                                imageVector = Icons.Default.Menu,
                                 contentDescription = "Menu"
                             )
+                        }
+                    },
+                    actions = {
+                        if (!login) {
+                            Button(
+                                onClick = { selectedTab = Tab.PAGE4 },
+                                colors = ButtonDefaults.buttonColors(containerColor = Color.LightGray.copy(alpha = 0.35f))
+                            ) {
+                                Text("Login", fontFamily = BRS_Font)
+                                Spacer(modifier = Modifier.width(5.dp))
+                                Icon(
+                                    imageVector =  Icons.Default.Login,
+                                    contentDescription = "Login"
+                                )
+                            }
+                        }
+                        else{
+                            Button(
+                                onClick = { showLogoutDialog = true;},
+                                colors = ButtonDefaults.buttonColors(containerColor = Color.LightGray.copy(alpha = 0.35f))
+                            ) {
+                                Text("Logout", fontFamily = BRS_Font)
+                                Spacer(modifier = Modifier.width(5.dp))
+                                Icon(
+                                    imageVector = Icons.Default.Logout,
+                                    contentDescription = "Logout"
+                                )
+                            }
                         }
                     }
                 )

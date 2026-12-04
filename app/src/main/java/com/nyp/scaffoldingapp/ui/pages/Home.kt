@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.ClickableText
@@ -63,39 +64,44 @@ fun Page1(
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(Modifier.height(124.dp))
-        when (state) {
-            is UiState.Idle -> {
-                Text(
-                    "Guest Account",
-                    fontFamily = BRS_Font,
-                    fontSize = 24.sp,
-                )
-            }
-            is UiState.Ready -> {
-                val user = (state as UiState.Ready).user
-                Text("Welcome " + user.name, fontFamily = BRS_Font, style = MaterialTheme.typography.bodyLarge)
-            }
-            is UiState.Loading -> {
-                Text(
-                    "Loading Data",
-                    fontFamily = BRS_Font,
-                    fontSize = 32.sp,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = Color.Black
-                )
-            }
+            Spacer(Modifier.height(124.dp))
+            when (state) {
+                is UiState.Idle -> {
+                    Text(
+                        "Guest Account",
+                        fontFamily = BRS_Font,
+                        fontSize = 24.sp,
+                    )
+                }
 
-            is UiState.Failed -> {
-                Text(
-                    "Guest Account (Cannot reach servers)",
-                    fontFamily = BRS_Font,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
+                is UiState.Ready -> {
+                    val user = (state as UiState.Ready).user
+                    Text(
+                        "Welcome " + user.name,
+                        fontFamily = BRS_Font,
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+
+                is UiState.Loading -> {
+                    Text(
+                        "Loading Data",
+                        fontFamily = BRS_Font,
+                        fontSize = 32.sp,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Color.Black
+                    )
+                }
+
+                is UiState.Failed -> {
+                    Text(
+                        "Guest Account (Cannot reach servers)",
+                        fontFamily = BRS_Font,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+
         }
-
-        HyperlinkText("https://www.sketchbook.com/", "Doodle App", selectedFont)
         Spacer(modifier = Modifier.height(24.dp))
         Image(painter = painterResource(id = R.drawable.colorpencil),
             contentDescription = "Painting",
@@ -254,7 +260,7 @@ fun openURL(URLName : String, ClickableText : String, selectedFont : String) {
         )
 
         Image(
-            modifier = Modifier.size(24.dp),
+            modifier = Modifier.size(36.dp),
             painter = painterResource(id = R.drawable.sketch),
             contentDescription = "Sketch",
         )

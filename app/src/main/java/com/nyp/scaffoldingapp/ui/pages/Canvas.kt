@@ -27,6 +27,8 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.BatteryFull
 import androidx.compose.material.icons.filled.ImagesearchRoller
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -182,18 +184,19 @@ fun CanvasEditor(
                 .fillMaxWidth()
                 .height(500.dp)
                 .background(Color.White)
+                .clipToBounds()
                 .pointerInput(canvasId?.id) {
                     detectDragGestures { change, _ ->
+                        val widthPx = size.width
+                        val heightPx = size.height
+                        val clamped = Offset(
+                            x = change.position.x.coerceIn(0f, widthPx.toFloat()),
+                            y = change.position.y.coerceIn(0f, heightPx.toFloat())
+                        )
                         if (!eraserMode) {
-                            viewModel.addPoint(
-                                canvasId!!.id,
-                                change.position
-                            )
+                            viewModel.addPoint(canvasId!!.id, clamped)
                         } else {
-                            viewModel.erasePoints(
-                                canvasId!!.id,
-                                change.position
-                            )
+                            viewModel.erasePoints(canvasId!!.id, clamped)
                         }
                     }
                 }
