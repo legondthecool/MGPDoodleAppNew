@@ -286,9 +286,10 @@ fun AppScaffold(
             topBar = {
                 TopAppBar(
                     title = { Text("Doodle application",
-                        fontWeight = FontWeight.ExtraBold,
-                        fontFamily = BRS_Font,
-                        color = Color.White)},
+                            fontWeight = FontWeight.ExtraBold,
+                            fontFamily = BRS_Font,
+                            color = Color.White
+                        )},
                         colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Black
                     ),

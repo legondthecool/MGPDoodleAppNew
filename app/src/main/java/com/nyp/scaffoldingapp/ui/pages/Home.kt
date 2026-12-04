@@ -2,6 +2,7 @@ package com.nyp.scaffoldingapp.ui.pages
 
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -11,6 +12,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.ClickableText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -30,7 +33,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -39,6 +41,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.R
 import com.nyp.scaffoldingapp.ui.user.UiState
 import com.nyp.scaffoldingapp.ui.user.UserViewModel
+import java.net.SocketTimeoutException
+
 @Composable
 fun Page1(userViewModel: UserViewModel = viewModel(),selectedFont: String) {
     val state by userViewModel.state.collectAsState()
@@ -89,7 +93,7 @@ fun Page1(userViewModel: UserViewModel = viewModel(),selectedFont: String) {
             }
         }
 
-        HyperlinkText("https://www.sketchbook.com/", "Doodle App")
+        HyperlinkText("https://www.sketchbook.com/", "Doodle App", selectedFont)
         Spacer(modifier = Modifier.height(24.dp))
         Image(painter = painterResource(id = R.drawable.paint),
             contentDescription = "Painting",
@@ -99,8 +103,8 @@ fun Page1(userViewModel: UserViewModel = viewModel(),selectedFont: String) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(1000.dp)
-                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                .height(500.dp)
+                .clip(shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .background(Color.LightGray.copy(alpha = 0.5f))
                 .clickable { expanded.value = !expanded.value }
         ) {
@@ -120,11 +124,10 @@ fun Page1(userViewModel: UserViewModel = viewModel(),selectedFont: String) {
                     "When the Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus ad architecto cum distinctio eos est, eveniet fugiat labore nesciunt porro quis quod reiciendis, rerum sapiente ullam veniam vero. Aliquid dignissimos dolor eius enim eos, esse excepturi in obcaecati qui vitae voluptatem voluptatibus! Corporis delectus eum veritatis vero voluptatibus. Ab, qui.",
                     modifier = Modifier.padding(12.dp),
                     fontFamily = BRS_Font,
-                    fontSize = 16.sp,
-                    color = Color.Black
+                    fontSize = 16.sp
                 )
                 Spacer(modifier = Modifier.height(10.dp))
-                //openURL()
+                openURL("https://www.sketchbook.com/apps", "Official website", selectedFont)
             }
         }
 
@@ -132,11 +135,9 @@ fun Page1(userViewModel: UserViewModel = viewModel(),selectedFont: String) {
 }
 
 @Composable
-fun HyperlinkText(link : String, linkText : String) {
+fun HyperlinkText(link : String, linkText : String, selectedFont : String) {
     val context = LocalContext.current
-    val BRS_Font = FontFamily(
-        Font(R.font.brs)
-    )
+    val BRS_Font = getAppFont(selectedFont)
     val annotatedString = buildAnnotatedString {
         append(" ")
         pushStringAnnotation(
@@ -168,43 +169,71 @@ fun HyperlinkText(link : String, linkText : String) {
                 )
                 .firstOrNull()
                 ?.let { annotation ->
-
-                    val intent = Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse(annotation.item)
-                    )
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    context.startActivity(intent)
+                    try {
+                        val intent = Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse(annotation.item)
+                        )
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        context.startActivity(intent)
+                    } catch (e: SocketTimeoutException) {
+                        Log.e("URL", "Failed to open URL", e)
+                    }
                 }
         }
     )
 }
 
 @Composable
-fun openURL() {
-    val url = rememberSaveable { mutableStateOf(TextFieldValue()) }
+fun openURL(URLName : String, ClickableText : String, selectedFont : String) {
     val ctx = LocalContext.current
-    Column(
-        modifier = Modifier
-            .size(10.dp)
-            .padding(5.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+    val BRS_Font = getAppFont(selectedFont)
+    Button(
+        onClick = {
+            try {
+                val intent = Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse(URLName)
+                )
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                ctx.startActivity(intent)
+            } catch (e: SocketTimeoutException) {
+                Log.e("URL", "Failed to open URL", e)
+            } catch (e: Exception) {
+                throw e
+            }
+        },
+        modifier = Modifier.width(500.dp),
+        shape = RectangleShape,
+        colors = ButtonDefaults.buttonColors(containerColor = Color.Gray.copy(alpha = 0f))
+
+
     ) {
-        Spacer(modifier = Modifier.height(20.dp))
-        Button(onClick = {
-            val urlIntent = Intent(
-                Intent.ACTION_VIEW,
-                Uri.parse("https://apps.apple.com/us/app/sketchbook-pro/id1570472288?mt=12")
-            )
-            ctx.startActivity(urlIntent)
-        }) {
-            Text(
-                text = "Open URL",
-                modifier = Modifier.padding(10.dp),
-                color = Color.White,
-                fontSize = 15.sp
+        Box (
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(R.drawable.arrow),
+                contentDescription = null,
+                modifier = Modifier
+                    .width(150.dp)
+                    .height(60.dp),
+                contentScale = ContentScale.Crop
             )
         }
+        Text(
+            text = ClickableText,
+            modifier = Modifier.padding(all = 10.dp),
+            color = Color.White,
+            fontSize = 24.sp,
+            fontFamily = BRS_Font
+        )
+
+        Image(
+            modifier = Modifier.size(12.dp),
+            painter = painterResource(id = R.drawable.sketch),
+            contentDescription = "Sketch",
+        )
     }
+
 }
