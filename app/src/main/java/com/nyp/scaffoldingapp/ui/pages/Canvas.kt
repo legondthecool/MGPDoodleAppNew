@@ -24,6 +24,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.BatteryFull
+import androidx.compose.material.icons.filled.ImagesearchRoller
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.sp
@@ -110,6 +112,7 @@ fun CanvasEditor(
     viewModel: CanvasViewModel = viewModel()
 ) {
     val BRS_Font = getAppFont(selectedFont)
+    var eraserMode by rememberSaveable { mutableStateOf(false) }
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -139,17 +142,40 @@ fun CanvasEditor(
                     fontFamily = BRS_Font
                 )
             }
-
-            Spacer(
-                modifier = Modifier.width(24.dp)
-            )
-
+            Spacer(modifier = Modifier.width(25.dp))
             Text(
                 text = "Canvas ${canvasId?.id?.plus(1)}",
                 fontSize = 24.sp,
                 fontFamily = BRS_Font,
                 color = Color.White
             )
+            Spacer(modifier = Modifier.width(25.dp))
+            Button(
+                onClick = {
+                    eraserMode = !eraserMode
+                }
+            ) {
+                if (eraserMode) {
+                    Icon(
+                        imageVector = Icons.Default.ImagesearchRoller,
+                        contentDescription = null
+                    )
+                    Text(
+                        "Pen",
+                        fontFamily = BRS_Font
+                    )
+                }
+                else{
+                    Icon(
+                        imageVector = Icons.Default.BatteryFull,
+                        contentDescription = null
+                    )
+                    Text(
+                        "Erase",
+                        fontFamily = BRS_Font
+                    )
+                }
+            }
         }
         Canvas(
             modifier = Modifier
@@ -158,9 +184,14 @@ fun CanvasEditor(
                 .background(Color.White)
                 .pointerInput(canvasId?.id) {
                     detectDragGestures { change, _ ->
-                        canvasId?.let {
+                        if (!eraserMode) {
                             viewModel.addPoint(
-                                it.id,
+                                canvasId!!.id,
+                                change.position
+                            )
+                        } else {
+                            viewModel.erasePoints(
+                                canvasId!!.id,
                                 change.position
                             )
                         }
@@ -170,7 +201,7 @@ fun CanvasEditor(
             canvasId?.points?.forEach { point ->
                 drawCircle(
                     color = Color.Black,
-                    radius = 5f,
+                    radius = 10f, // brush size
                     center = point
                 )
             }

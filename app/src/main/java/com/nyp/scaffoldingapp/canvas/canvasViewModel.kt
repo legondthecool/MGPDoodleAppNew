@@ -31,4 +31,25 @@ class CanvasViewModel : ViewModel() {
             }
         }
     }
+
+    fun erasePoints(
+        canvasId: Int,
+        eraserPosition: Offset
+    ) {
+        canvases = canvases.map { canvas ->
+
+            if (canvas.id == canvasId) {
+                canvas.copy(
+                    points = canvas.points.filter { point ->
+                        val dx = point.x - eraserPosition.x
+                        val dy = point.y - eraserPosition.y
+                        dx * dx + dy * dy > 900f // 900f is around 30px by 30px
+                    }
+                )
+
+            } else {
+                canvas
+            }
+        }
+    }
 }
